@@ -1,2154 +1,11 @@
 {
   "version": 1,
-  "published_at": 1789697424,
-  "nodes": [
-    {
-      "name": "1KHZ.ORG S0",
-      "position": [
-        43.79089,
-        -79.46072
-      ]
-    },
-    {
-      "name": "1wrak cedarmesh.ca🌲",
-      "position": [
-        43.78275,
-        -79.437
-      ]
-    },
-    {
-      "name": "1wv3 cedarmesh.ca🌲",
-      "position": [
-        43.78644,
-        -79.43115
-      ]
-    },
-    {
-      "name": "219South",
-      "position": [
-        42.65236,
-        -78.76587
-      ]
-    },
-    {
-      "name": "222_r",
-      "position": [
-        43.64685,
-        -79.41514
-      ]
-    },
-    {
-      "name": "2QDK bpk",
-      "position": [
-        42.96106,
-        -78.77097
-      ]
-    },
-    {
-      "name": "716TONA-1W-Cheektowaga",
-      "position": [
-        42.88186,
-        -78.74728
-      ]
-    },
-    {
-      "name": "716TONA-AtcRP",
-      "position": [
-        42.98373,
-        -78.88484
-      ]
-    },
-    {
-      "name": "AA2BG Repeater",
-      "position": [
-        43.16766,
-        -78.69682
-      ]
-    },
-    {
-      "name": "Aliaswrks 1W",
-      "position": [
-        43.78,
-        -79.59
-      ]
-    },
-    {
-      "name": "Ameliasburgh",
-      "position": [
-        44.13498,
-        -77.33906
-      ]
-    },
-    {
-      "name": "AX Repeater",
-      "position": [
-        42.79614,
-        -78.72047
-      ]
-    },
-    {
-      "name": "B8 Repeater",
-      "position": [
-        43.7615,
-        -79.41087
-      ]
-    },
-    {
-      "name": "Baby Point Repeater",
-      "position": [
-        43.65754,
-        -79.49242
-      ]
-    },
-    {
-      "name": "BARRAbuffalo.org KMBL",
-      "position": [
-        42.95641,
-        -78.81603
-      ]
-    },
-    {
-      "name": "BayRPT",
-      "position": [
-        43.66848,
-        -79.38866
-      ]
-    },
-    {
-      "name": "Bayview Steeles NNE",
-      "position": [
-        43.80237,
-        -79.39326
-      ]
-    },
-    {
-      "name": "Beaches YAGI",
-      "position": [
-        43.66703,
-        -79.31626
-      ]
-    },
-    {
-      "name": "Beamsville 1W akai",
-      "position": [
-        43.17092,
-        -79.47199
-      ]
-    },
-    {
-      "name": "beaverdams-catpartyca",
-      "position": [
-        43.10546,
-        -79.21498
-      ]
-    },
-    {
-      "name": "Bell Creek",
-      "position": [
-        44.17945,
-        -77.34466
-      ]
-    },
-    {
-      "name": "Belleville Bay Bridge R",
-      "position": [
-        44.14693,
-        -77.38635
-      ]
-    },
-    {
-      "name": "Bellewood | CNYMeshCore",
-      "position": [
-        43.12853,
-        -76.10899
-      ]
-    },
-    {
-      "name": "Bickford East 🅱️",
-      "position": [
-        43.66123,
-        -79.41821
-      ]
-    },
-    {
-      "name": "Bickford 🅱️",
-      "position": [
-        43.66044,
-        -79.41835
-      ]
-    },
-    {
-      "name": "Bingus Repeater",
-      "position": [
-        42.981,
-        -78.86354
-      ]
-    },
-    {
-      "name": "BOFH 1W 🇨🇦",
-      "position": [
-        43.88396,
-        -79.05218
-      ]
-    },
-    {
-      "name": "BrassMonk",
-      "position": [
-        43.73038,
-        -79.50429
-      ]
-    },
-    {
-      "name": "Brighton West X509",
-      "position": [
-        44.03872,
-        -77.76737
-      ]
-    },
-    {
-      "name": "BuffaLoRa.org SnyderMes",
-      "position": [
-        42.96522,
-        -78.7782
-      ]
-    },
-    {
-      "name": "BuffaLoRa.org Towers",
-      "position": [
-        42.96442,
-        -78.73639
-      ]
-    },
-    {
-      "name": "C_Butt Repeater",
-      "position": [
-        43.65327,
-        -79.42038
-      ]
-    },
-    {
-      "name": "café/university ☕",
-      "position": [
-        43.66872,
-        -79.39414
-      ]
-    },
-    {
-      "name": "Casa Loma Repeater",
-      "position": [
-        43.6829,
-        -79.41785
-      ]
-    },
-    {
-      "name": "CITY_TEMP_RAK1W_SUDZ",
-      "position": [
-        43.54601,
-        -79.58603
-      ]
-    },
-    {
-      "name": "Clay | CNYMeshcore",
-      "position": [
-        43.16127,
-        -76.13937
-      ]
-    },
-    {
-      "name": "Clearview 🅱️",
-      "position": [
-        43.49573,
-        -79.66663
-      ]
-    },
-    {
-      "name": "County Rd 28",
-      "position": [
-        44.12323,
-        -77.37075
-      ]
-    },
-    {
-      "name": "Cyberdyne",
-      "position": [
-        43.78341,
-        -79.41534
-      ]
-    },
-    {
-      "name": "Davisville II 🅱️",
-      "position": [
-        43.69616,
-        -79.38806
-      ]
-    },
-    {
-      "name": "Don Mills 🆎",
-      "position": [
-        43.7411,
-        -79.3405
-      ]
-    },
-    {
-      "name": "Dragon Lair",
-      "position": [
-        43.65815,
-        -79.37787
-      ]
-    },
-    {
-      "name": "FNA-0🌲👽",
-      "position": [
-        43.5876,
-        -79.61488
-      ]
-    },
-    {
-      "name": "Furthur",
-      "position": [
-        45.53421,
-        -73.60068
-      ]
-    },
-    {
-      "name": "Fuzz Factor BEE",
-      "position": [
-        43.72887,
-        -79.49365
-      ]
-    },
-    {
-      "name": "Fuzz Factor HQ",
-      "position": [
-        43.72442,
-        -79.50784
-      ]
-    },
-    {
-      "name": "Fuzz Factor WRX",
-      "position": [
-        43.7755,
-        -79.4149
-      ]
-    },
-    {
-      "name": "Getzville Repeater",
-      "position": [
-        43.01968,
-        -78.75439
-      ]
-    },
-    {
-      "name": "Ham_Brow1_Rak4631_Sudz",
-      "position": [
-        43.23484,
-        -79.94414
-      ]
-    },
-    {
-      "name": "Ham_Hopkins_V4_Sudz",
-      "position": [
-        43.2956,
-        -79.91132
-      ]
-    },
-    {
-      "name": "Ham_Redhill_4631",
-      "position": [
-        43.20318,
-        -79.81017
-      ]
-    },
-    {
-      "name": "HamGurnett_RAK1W_Sudz",
-      "position": [
-        43.22294,
-        -79.92149
-      ]
-    },
-    {
-      "name": "HarbordVllg_Repeater",
-      "position": [
-        43.66282,
-        -79.40376
-      ]
-    },
-    {
-      "name": "HARC Repeater 🇨🇦",
-      "position": [
-        43.68058,
-        -79.99191
-      ]
-    },
-    {
-      "name": "HC Repeater",
-      "position": [
-        43.67893,
-        -79.34487
-      ]
-    },
-    {
-      "name": "Hell-Cat Solar 🐈",
-      "position": [
-        43.2762,
-        -79.95314
-      ]
-    },
-    {
-      "name": "Heltec Repeater LR",
-      "position": [
-        43.50291,
-        -79.87902
-      ]
-    },
-    {
-      "name": "Heltec Repeater MDT",
-      "position": [
-        43.51199,
-        -79.88436
-      ]
-    },
-    {
-      "name": "Hilton - Repeater",
-      "position": [
-        43.27764,
-        -77.89229
-      ]
-    },
-    {
-      "name": "HK Olde Town",
-      "position": [
-        43.66907,
-        -79.77949
-      ]
-    },
-    {
-      "name": "Howlett Hill Repeater",
-      "position": [
-        43.01094,
-        -76.28503
-      ]
-    },
-    {
-      "name": "iama",
-      "position": [
-        43.63612,
-        -79.54005
-      ]
-    },
-    {
-      "name": "iamb",
-      "position": [
-        43.63614,
-        -79.54007
-      ]
-    },
-    {
-      "name": "IB Repeater",
-      "position": [
-        43.64108,
-        -79.39786
-      ]
-    },
-    {
-      "name": "Industrial Park 1W",
-      "position": [
-        44.19811,
-        -77.36947
-      ]
-    },
-    {
-      "name": "iRepeat🤘",
-      "position": [
-        45.5115,
-        -75.45919
-      ]
-    },
-    {
-      "name": "IRQ27-2",
-      "position": [
-        43.21584,
-        -77.6102
-      ]
-    },
-    {
-      "name": "Islington Station NW",
-      "position": [
-        43.64546,
-        -79.52464
-      ]
-    },
-    {
-      "name": "Islington Station SW",
-      "position": [
-        43.6449,
-        -79.52524
-      ]
-    },
-    {
-      "name": "JackBurton,ME. 🥈",
-      "position": [
-        43.67025,
-        -79.43637
-      ]
-    },
-    {
-      "name": "JiggaRoom",
-      "position": [
-        43.42951,
-        -80.30849
-      ]
-    },
-    {
-      "name": "JZroomserver",
-      "position": [
-        42.88436,
-        -78.7846
-      ]
-    },
-    {
-      "name": "K3MV Darksky",
-      "position": [
-        39.91914,
-        -79.12201
-      ]
-    },
-    {
-      "name": "KE2HGH Solar Repeater",
-      "position": [
-        43.00779,
-        -78.81324
-      ]
-    },
-    {
-      "name": "Kinze_Solar",
-      "position": [
-        43.43183,
-        -80.43858
-      ]
-    },
-    {
-      "name": "Kitchen Sink REP 🌊",
-      "position": [
-        43.72967,
-        -79.32038
-      ]
-    },
-    {
-      "name": "Komodo-T",
-      "position": [
-        43.66045,
-        -79.39694
-      ]
-    },
-    {
-      "name": "Kraken",
-      "position": [
-        43.65251,
-        -79.39051
-      ]
-    },
-    {
-      "name": "Kraken 2",
-      "position": [
-        43.65315,
-        -79.36256
-      ]
-    },
-    {
-      "name": "Lakeland | CNYMeshcore",
-      "position": [
-        43.09337,
-        -76.23958
-      ]
-    },
-    {
-      "name": "Lakeview Repeater",
-      "position": [
-        43.86175,
-        -78.859
-      ]
-    },
-    {
-      "name": "Leitrim_Repeater2",
-      "position": [
-        45.32582,
-        -75.59392
-      ]
-    },
-    {
-      "name": "Leslieville 🅱️",
-      "position": [
-        43.65983,
-        -79.34583
-      ]
-    },
-    {
-      "name": "LewMesh1W-Rptr",
-      "position": [
-        43.17262,
-        -79.03959
-      ]
-    },
-    {
-      "name": "Lions Park Moira river",
-      "position": [
-        44.17155,
-        -77.38302
-      ]
-    },
-    {
-      "name": "Lisgar 1W Repeater",
-      "position": [
-        43.5795,
-        -79.7806
-      ]
-    },
-    {
-      "name": "Lorne Park 1W",
-      "position": [
-        43.52856,
-        -79.63546
-      ]
-    },
-    {
-      "name": "Louth Station",
-      "position": [
-        43.10327,
-        -79.2976
-      ]
-    },
-    {
-      "name": "Massassauga Rd Repeater",
-      "position": [
-        44.13928,
-        -77.34284
-      ]
-    },
-    {
-      "name": "Mdx-echo-xx",
-      "position": [
-        43.71116,
-        -79.4004
-      ]
-    },
-    {
-      "name": "MeowCore AlleyCat",
-      "position": [
-        43.69367,
-        -79.31571
-      ]
-    },
-    {
-      "name": "MeowCore EastKitten",
-      "position": [
-        43.69258,
-        -79.31592
-      ]
-    },
-    {
-      "name": "MeowCore MegaMeow 1W",
-      "position": [
-        43.69417,
-        -79.31646
-      ]
-    },
-    {
-      "name": "MeowCore Mewbile",
-      "position": [
-        43.69338,
-        -79.31442
-      ]
-    },
-    {
-      "name": "MeowCore WindowCat",
-      "position": [
-        43.69298,
-        -79.31557
-      ]
-    },
-    {
-      "name": "Mesh Pickering 1",
-      "position": [
-        43.82893,
-        -79.0999
-      ]
-    },
-    {
-      "name": "Milton Mesh Room",
-      "position": [
-        43.50896,
-        -79.8575
-      ]
-    },
-    {
-      "name": "Milton Room Repeater",
-      "position": [
-        43.50896,
-        -79.8575
-      ]
-    },
-    {
-      "name": "Montague Parkette",
-      "position": [
-        43.66375,
-        -79.3753
-      ]
-    },
-    {
-      "name": "Mr fUggly repeater",
-      "position": [
-        43.02287,
-        -79.24391
-      ]
-    },
-    {
-      "name": "MYPETER",
-      "position": [
-        43.74896,
-        -79.30122
-      ]
-    },
-    {
-      "name": "N. Middleport Repeater",
-      "position": [
-        43.29086,
-        -78.4894
-      ]
-    },
-    {
-      "name": "Niagara Escarpment 1",
-      "position": [
-        43.11815,
-        -79.24268
-      ]
-    },
-    {
-      "name": "Niagara Escarpment 2",
-      "position": [
-        43.11977,
-        -79.24148
-      ]
-    },
-    {
-      "name": "Noodle-Peater",
-      "position": [
-        43.66869,
-        -79.32851
-      ]
-    },
-    {
-      "name": "Norval Hilltop 🐊",
-      "position": [
-        43.65613,
-        -79.85102
-      ]
-    },
-    {
-      "name": "Oak Hills Runway",
-      "position": [
-        44.24121,
-        -77.56478
-      ]
-    },
-    {
-      "name": "Old First Ward",
-      "position": [
-        42.87288,
-        -78.86382
-      ]
-    },
-    {
-      "name": "omniv4_cedarmesh.ca🌲",
-      "position": [
-        43.77084,
-        -79.46564
-      ]
-    },
-    {
-      "name": "ON-NIA-Fonthill1-Rptr",
-      "position": [
-        43.0436,
-        -79.295
-      ]
-    },
-    {
-      "name": "Oswego_1w | CNYmeshcore",
-      "position": [
-        43.45106,
-        -76.49928
-      ]
-    },
-    {
-      "name": "Oswego_RS",
-      "position": [
-        43.45093,
-        -76.49871
-      ]
-    },
-    {
-      "name": "OSWMC-1",
-      "position": [
-        43.45485,
-        -76.5107
-      ]
-    },
-    {
-      "name": "OWT RPT",
-      "position": [
-        43.0896,
-        -78.5185
-      ]
-    },
-    {
-      "name": "Park Royal Repeater",
-      "position": [
-        43.51026,
-        -79.64997
-      ]
-    },
-    {
-      "name": "Parkside Village 🆎",
-      "position": [
-        43.5857,
-        -79.64705
-      ]
-    },
-    {
-      "name": "Parkwood 🆎",
-      "position": [
-        43.60415,
-        -79.67446
-      ]
-    },
-    {
-      "name": "Pfarner Hill",
-      "position": [
-        42.62,
-        -78.74926
-      ]
-    },
-    {
-      "name": "Plainfield",
-      "position": [
-        44.27367,
-        -77.36478
-      ]
-    },
-    {
-      "name": "Power Glen 🅿️",
-      "position": [
-        43.12906,
-        -79.26504
-      ]
-    },
-    {
-      "name": "Presquile Park Repeater",
-      "position": [
-        44.00369,
-        -77.69374
-      ]
-    },
-    {
-      "name": "Quecey Repeater",
-      "position": [
-        43.66539,
-        -79.40358
-      ]
-    },
-    {
-      "name": "QueenN1WSlkyTech",
-      "position": [
-        43.45418,
-        -80.48649
-      ]
-    },
-    {
-      "name": "REP-Mount Pleasant",
-      "position": [
-        43.68365,
-        -79.83129
-      ]
-    },
-    {
-      "name": "REP-SQ1",
-      "position": [
-        43.59415,
-        -79.64097
-      ]
-    },
-    {
-      "name": "REP-SQ1-01",
-      "position": [
-        43.59219,
-        -79.64094
-      ]
-    },
-    {
-      "name": "REP-SQ1-02",
-      "position": [
-        43.59404,
-        -79.6441
-      ]
-    },
-    {
-      "name": "Rich Mountain Repeater",
-      "position": [
-        36.23539,
-        -81.70604
-      ]
-    },
-    {
-      "name": "RobBot-Richview-Rm🎩",
-      "position": [
-        43.67838,
-        -79.54031
-      ]
-    },
-    {
-      "name": "rr-Base-o2 📡",
-      "position": [
-        43.71555,
-        -79.56157
-      ]
-    },
-    {
-      "name": "rr-Bot 🗿",
-      "position": [
-        43.71363,
-        -79.567
-      ]
-    },
-    {
-      "name": "rr-Cliff 🗿",
-      "position": [
-        43.72069,
-        -79.57303
-      ]
-    },
-    {
-      "name": "rr-Spot-o1 🏠",
-      "position": [
-        43.72045,
-        -79.56627
-      ]
-    },
-    {
-      "name": "Sauratown Repeater",
-      "position": [
-        36.37668,
-        -80.36761
-      ]
-    },
-    {
-      "name": "ScottiesRoom",
-      "position": [
-        43.69009,
-        -79.70581
-      ]
-    },
-    {
-      "name": "Sexi Lexi R2 Oshawa",
-      "position": [
-        43.87118,
-        -78.82966
-      ]
-    },
-    {
-      "name": "Sinclair Park 1W Rptr1",
-      "position": [
-        43.53386,
-        -79.85742
-      ]
-    },
-    {
-      "name": "Sinclair Park 1W Rptr2",
-      "position": [
-        43.53409,
-        -79.85791
-      ]
-    },
-    {
-      "name": "SKYNET",
-      "position": [
-        43.78346,
-        -79.41644
-      ]
-    },
-    {
-      "name": "sliMesh OHM ULP 1W",
-      "position": [
-        43.64648,
-        -79.32412
-      ]
-    },
-    {
-      "name": "Solvay Repeater",
-      "position": [
-        43.05324,
-        -76.21839
-      ]
-    },
-    {
-      "name": "South Etobicoke",
-      "position": [
-        43.59562,
-        -79.53434
-      ]
-    },
-    {
-      "name": "St Mikes 🅱️",
-      "position": [
-        43.68519,
-        -79.4157
-      ]
-    },
-    {
-      "name": "STC Link",
-      "position": [
-        43.15832,
-        -79.25138
-      ]
-    },
-    {
-      "name": "StC_Martindale_Rk1w_Sud",
-      "position": [
-        43.17706,
-        -79.27596
-      ]
-    },
-    {
-      "name": "StC_Vine/Linwell.blarpo",
-      "position": [
-        43.19761,
-        -79.23132
-      ]
-    },
-    {
-      "name": "Stinky Solar 31aa",
-      "position": [
-        43.60335,
-        -79.5512
-      ]
-    },
-    {
-      "name": "Sum SenseCAP",
-      "position": [
-        43.80494,
-        -79.30934
-      ]
-    },
-    {
-      "name": "Swackhamer_Hilltop",
-      "position": [
-        43.65718,
-        -80.05495
-      ]
-    },
-    {
-      "name": "TANKHUNTER_R1",
-      "position": [
-        43.8866,
-        -79.0445
-      ]
-    },
-    {
-      "name": "The Brain",
-      "position": [
-        44.24781,
-        -77.43615
-      ]
-    },
-    {
-      "name": "The Perch",
-      "position": [
-        43.6953,
-        -79.3984
-      ]
-    },
-    {
-      "name": "Third Line 🆎",
-      "position": [
-        43.42025,
-        -79.71529
-      ]
-    },
-    {
-      "name": "thorold-catpartyca",
-      "position": [
-        43.12926,
-        -79.2082
-      ]
-    },
-    {
-      "name": "Toby03_SOA_WHam(Repeate",
-      "position": [
-        43.24883,
-        -79.8975
-      ]
-    },
-    {
-      "name": "Tosho Sweep",
-      "position": [
-        43.00834,
-        -76.13716
-      ]
-    },
-    {
-      "name": "Trout Repeater",
-      "position": [
-        43.33595,
-        -79.82431
-      ]
-    },
-    {
-      "name": "TuNa Base Camp 1",
-      "position": [
-        43.70099,
-        -79.56254
-      ]
-    },
-    {
-      "name": "Tuna Base Camp 4",
-      "position": [
-        43.70105,
-        -79.56252
-      ]
-    },
-    {
-      "name": "TuxCat-Pro 🐈",
-      "position": [
-        43.24316,
-        -79.94833
-      ]
-    },
-    {
-      "name": "VA3HUP_DowsLake",
-      "position": [
-        45.3966,
-        -75.7009
-      ]
-    },
-    {
-      "name": "VA3MYR-5",
-      "position": [
-        43.23992,
-        -79.80475
-      ]
-    },
-    {
-      "name": "VA3RJS Observer",
-      "position": [
-        43.69829,
-        -80.00826
-      ]
-    },
-    {
-      "name": "Va3rjs Repeater",
-      "position": [
-        43.69762,
-        -80.00876
-      ]
-    },
-    {
-      "name": "VE3BNW Repeater",
-      "position": [
-        43.24213,
-        -79.79722
-      ]
-    },
-    {
-      "name": "VE3RTU",
-      "position": [
-        43.83015,
-        -79.09864
-      ]
-    },
-    {
-      "name": "Warren Ave",
-      "position": [
-        42.96136,
-        -78.86832
-      ]
-    },
-    {
-      "name": "Westvale | CNYMeshcore",
-      "position": [
-        43.0374,
-        -76.19843
-      ]
-    },
-    {
-      "name": "Wilson Repeater",
-      "position": [
-        43.73988,
-        -79.42165
-      ]
-    },
-    {
-      "name": "Wing Kong Exchange 🥈",
-      "position": [
-        43.67098,
-        -79.42939
-      ]
-    },
-    {
-      "name": "WNY Meshcore NLKPT Obsr",
-      "position": [
-        43.22489,
-        -78.67836
-      ]
-    },
-    {
-      "name": "WNY S Appleton",
-      "position": [
-        43.26946,
-        -78.64974
-      ]
-    },
-    {
-      "name": "WNYMeshcore Buff Sci",
-      "position": [
-        42.90582,
-        -78.84343
-      ]
-    },
-    {
-      "name": "WNYMeshcore City 1W",
-      "position": [
-        42.90924,
-        -78.86668
-      ]
-    },
-    {
-      "name": "WNYMeshcore Highland",
-      "position": [
-        42.97435,
-        -78.85346
-      ]
-    },
-    {
-      "name": "WNYMeshCore Holland",
-      "position": [
-        42.60609,
-        -78.55024
-      ]
-    },
-    {
-      "name": "WNYMeshcore Keller 1W",
-      "position": [
-        42.66378,
-        -78.7993
-      ]
-    },
-    {
-      "name": "WNYMeshcore KenTon",
-      "position": [
-        42.97054,
-        -78.86572
-      ]
-    },
-    {
-      "name": "WNYMeshcore Lockport 1w",
-      "position": [
-        43.18405,
-        -78.65542
-      ]
-    },
-    {
-      "name": "WNYMESHCORE MEDINA",
-      "position": [
-        43.21652,
-        -78.46115
-      ]
-    },
-    {
-      "name": "WNYMeshcore N Java 1W",
-      "position": [
-        42.67801,
-        -78.31845
-      ]
-    },
-    {
-      "name": "WNYMeshCore Room Server",
-      "position": [
-        42.90907,
-        -78.86526
-      ]
-    },
-    {
-      "name": "WNYMeshcore Seneca",
-      "position": [
-        42.87822,
-        -78.86024
-      ]
-    },
-    {
-      "name": "WNYMeshcore Sheldon",
-      "position": [
-        42.77052,
-        -78.38792
-      ]
-    },
-    {
-      "name": "WNYMeshcore Sheridan",
-      "position": [
-        42.98393,
-        -78.85024
-      ]
-    },
-    {
-      "name": "WNYMeshcore TRI-MAIN",
-      "position": [
-        42.9345,
-        -78.84219
-      ]
-    },
-    {
-      "name": "WNYMeshcore UB North",
-      "position": [
-        43.00041,
-        -78.78684
-      ]
-    },
-    {
-      "name": "WNYMeshCore Venning",
-      "position": [
-        42.68398,
-        -78.74676
-      ]
-    },
-    {
-      "name": "WNYMeshcore Warsaw/Perr",
-      "position": [
-        42.74608,
-        -78.07622
-      ]
-    },
-    {
-      "name": "WNYMeshCore West Falls",
-      "position": [
-        42.70535,
-        -78.63777
-      ]
-    },
-    {
-      "name": "Wright's Corners 1W Rep",
-      "position": [
-        43.21963,
-        -78.67769
-      ]
-    },
-    {
-      "name": "xBlazerJROGx 🐲",
-      "position": [
-        43.74288,
-        -79.4822
-      ]
-    },
-    {
-      "name": "YKF - 1W Kitchener",
-      "position": [
-        43.44222,
-        -80.45158
-      ]
-    },
-    {
-      "name": "YKF2jig2REP",
-      "position": [
-        43.42879,
-        -80.30947
-      ]
-    },
-    {
-      "name": "YKF_Moe",
-      "position": [
-        43.52488,
-        -80.2494
-      ]
-    },
-    {
-      "name": "YYZ-SCARBOROUGH-OBV",
-      "position": [
-        43.76139,
-        -79.28448
-      ]
-    },
-    {
-      "name": "YYZ_407Harm_1W",
-      "position": [
-        43.97611,
-        -78.86524
-      ]
-    },
-    {
-      "name": "YYZ_STC_MARTINDALE_OBSR",
-      "position": [
-        43.17451,
-        -79.27553
-      ]
-    },
-    {
-      "name": "Z1MC Repeater",
-      "position": [
-        43.65636,
-        -79.43244
-      ]
-    },
-    {
-      "name": "☀️Boston Valley 1W",
-      "position": [
-        42.64453,
-        -78.73897
-      ]
-    },
-    {
-      "name": "☑️ BLACKBOX",
-      "position": [
-        44.23802,
-        -77.39112
-      ]
-    },
-    {
-      "name": "☠️Grunt031 Solar 1W",
-      "position": [
-        44.27502,
-        -77.18072
-      ]
-    },
-    {
-      "name": "⚡️ DELTA-6",
-      "position": [
-        44.02754,
-        -77.62451
-      ]
-    },
-    {
-      "name": "⚡️ GTN 99",
-      "position": [
-        44.25672,
-        -76.95469
-      ]
-    },
-    {
-      "name": "⚡️ GTN South Shore",
-      "position": [
-        44.08088,
-        -77.0113
-      ]
-    },
-    {
-      "name": "⛽️Sump Pump",
-      "position": [
-        44.09326,
-        -77.57866
-      ]
-    },
-    {
-      "name": "❇️FLAN-EAST-REP",
-      "position": [
-        43.76101,
-        -79.28893
-      ]
-    },
-    {
-      "name": "❇️FLAN-ROUGE",
-      "position": [
-        43.8231,
-        -79.16055
-      ]
-    },
-    {
-      "name": "❇️FLAN-TREE-REP-4",
-      "position": [
-        43.73182,
-        -79.29645
-      ]
-    },
-    {
-      "name": "❇️Scarborough Room",
-      "position": [
-        43.75619,
-        -79.27765
-      ]
-    },
-    {
-      "name": "🍀R_Finch_Solar",
-      "position": [
-        43.75073,
-        -79.53058
-      ]
-    },
-    {
-      "name": "🍀R_Teston_Solar",
-      "position": [
-        43.86842,
-        -79.54098
-      ]
-    },
-    {
-      "name": "🍉Watermelon",
-      "position": [
-        44.15505,
-        -77.40527
-      ]
-    },
-    {
-      "name": "🍓Strawberry",
-      "position": [
-        44.15517,
-        -77.40548
-      ]
-    },
-    {
-      "name": "📡 VE3EJP Repeater",
-      "position": [
-        44.20505,
-        -77.39843
-      ]
-    },
-    {
-      "name": "📡PEC Observer",
-      "position": [
-        44.00936,
-        -77.13851
-      ]
-    },
-    {
-      "name": "🔅Air.In",
-      "position": [
-        42.66098,
-        -78.74068
-      ]
-    },
-    {
-      "name": "🗽 WNYMC Bowmansville",
-      "position": [
-        42.93872,
-        -78.67727
-      ]
-    },
-    {
-      "name": "🚭Asbestos Observer",
-      "position": [
-        44.09788,
-        -77.57368
-      ]
-    },
-    {
-      "name": "🛩️Ceremonial",
-      "position": [
-        43.60788,
-        -79.67723
-      ]
-    },
-    {
-      "name": "🛩️L-1011",
-      "position": [
-        43.60696,
-        -79.68395
-      ]
-    },
-    {
-      "name": "🛩️Q400 1W",
-      "position": [
-        43.60032,
-        -79.67624
-      ]
-    },
-    {
-      "name": "🛰️ NEXUS",
-      "position": [
-        44.10217,
-        -77.58371
-      ]
-    },
-    {
-      "name": "🪦Ghost Of Athol",
-      "position": [
-        43.93551,
-        -77.15152
-      ]
-    },
-    {
-      "name": "🪦Ghost Of CNT7",
-      "position": [
-        43.99043,
-        -77.14394
-      ]
-    },
-    {
-      "name": "🪦Ghost Of Glenwood",
-      "position": [
-        44.00194,
-        -77.14436
-      ]
-    },
-    {
-      "name": "🫎Little_Bones",
-      "position": [
-        44.20173,
-        -77.4062
-      ]
-    },
-    {
-      "name": "🫎Wheat_Kings",
-      "position": [
-        44.19845,
-        -77.40339
-      ]
-    }
-  ],
-  "messages": [
-    {
-      "name": "🛩️Q400 T-Deck",
-      "text": "@[Dee] hola",
-      "received_at": 1789696800
-    },
-    {
-      "name": "Bobabate 🅱️",
-      "text": "@[Dee] Howdy",
-      "received_at": 1789696740
-    },
-    {
-      "name": "Dee",
-      "text": "Allo",
-      "received_at": 1789696680
-    },
-    {
-      "name": "Bobabate 🅱️",
-      "text": "@[Beam] Not yet. Need a gathering.",
-      "received_at": 1789695720
-    },
-    {
-      "name": "Fuzz Factor",
-      "text": "@[Beam] I haven’t yet. Had companion reach companion direct tho.",
-      "received_at": 1789695720
-    },
-    {
-      "name": "N2JRS T1000e",
-      "text": "@[Beam] Restricted to 918 MHz.",
-      "received_at": 1789695720
-    },
-    {
-      "name": "MeshBridge",
-      "text": "pong",
-      "received_at": 1789695600
-    },
-    {
-      "name": "K2MJLockport",
-      "text": "ping",
-      "received_at": 1789695600
-    },
-    {
-      "name": "K2MJLockport",
-      "text": "!ping",
-      "received_at": 1789695540
-    },
-    {
-      "name": "Beam",
-      "text": "Anyone try that enable repeat mode for companion???",
-      "received_at": 1789695360
-    },
-    {
-      "name": "🫎Grace_Too",
-      "text": "Greeting to all Meshkind!🛸",
-      "received_at": 1789694160
-    },
-    {
-      "name": "Bobabate 🅱️",
-      "text": "@[Lake Koshlong] to actual lake koshlong?",
-      "received_at": 1789690740
-    },
-    {
-      "name": "Lake Koshlong",
-      "text": "@Bobabate Howdy, moving AP in a few weeks",
-      "received_at": 1789690680
-    },
-    {
-      "name": "Bobabate 🅱️",
-      "text": "@[Lake Koshlong] Hello.",
-      "received_at": 1789690620
-    },
-    {
-      "name": "Lake Koshlong",
-      "text": "Testing... Coming online in Toronto with MC",
-      "received_at": 1789690500
-    },
-    {
-      "name": "VIRUS CORE 1W",
-      "text": "Lol",
-      "received_at": 1789690260
-    },
-    {
-      "name": "VIRUS CORE 1W",
-      "text": "@[Fuzz Factor] 🎶🎶 Here with my KARS, I can only receive\nI can listen to you, it keeps me unstable for nights\n'cause KARS! 🎶",
-      "received_at": 1789690260
-    },
-    {
-      "name": "VIRUS CORE 1W",
-      "text": "Less node conflict.",
-      "received_at": 1789688820
-    },
-    {
-      "name": "VIRUS CORE 1W",
-      "text": "Settings-> Network  Settings-> change you hash from 1 to 3 bytes.... GTA made the switch several months ago.",
-      "received_at": 1789688760
-    },
-    {
-      "name": "VIRUS CORE 1W",
-      "text": "On CORE from WNY, Bellville, Ottawa and Montreal sometimes if the bridge is good..... Get on 3 bytes if you haven't done so yet.",
-      "received_at": 1789688520
-    },
-    {
-      "name": "Beam",
-      "text": "@[VIRUS CORE 1W] how far is the reach?",
-      "received_at": 1789688280
-    },
-    {
-      "name": "Beam",
-      "text": "@[Bobabate 🅱️]mesh is looking very good...you did well Mando.",
-      "received_at": 1789688220
-    },
-    {
-      "name": "🛩️Q400 T-Deck",
-      "text": "Good copy here!",
-      "received_at": 1789687980
-    },
-    {
-      "name": "Beam",
-      "text": "@[🛩️Q400 T-Deck] Rx from sq1...good copy and how copy?",
-      "received_at": 1789687680
-    },
-    {
-      "name": "VIRUS CORE 1W",
-      "text": "@[Beam] CORE has made some great strides...... MESH kind of feels like it's spinning it's wheels.... No matter more spread more bette!",
-      "received_at": 1789687560
-    },
-    {
-      "name": "Beam",
-      "text": "@[VIRUS CORE 1W] as well as can be...good to be back ...and see the mesh has been meshing along.",
-      "received_at": 1789687440
-    },
-    {
-      "name": "Beam",
-      "text": "@[Fuzz Factor] nice...i put solar panel in them hoping it keeps charged.",
-      "received_at": 1789687380
-    },
-    {
-      "name": "VIRUS CORE 1W",
-      "text": "@[Beam] OH Shit!.... Welcome back Hommie!.... I hope you've been keeping well over the last littel bit!... Missed yeah!",
-      "received_at": 1789687320
-    },
-    {
-      "name": "Fuzz Factor",
-      "text": "@[Beam] all good! Ur rptrs have been firing laser BEAMs all over :D",
-      "received_at": 1789687260
-    },
-    {
-      "name": "Beam",
-      "text": "It seems the mesh has been meshing mighty and more",
-      "received_at": 1789687080
-    },
-    {
-      "name": "Beam",
-      "text": "@[FaberVision🐊] thanks fabe.",
-      "received_at": 1789687080
-    },
-    {
-      "name": "icebalm mobile 2",
-      "text": "Good evening mesh",
-      "received_at": 1789687020
-    },
-    {
-      "name": "Beam",
-      "text": "@[Fuzz Factor] @[Bobabate 🅱️] all is well...hope the same for you all.",
-      "received_at": 1789687020
-    },
-    {
-      "name": "FaberVision🐊",
-      "text": "@[Beam] Welcome back! 👋",
-      "received_at": 1789686960
-    },
-    {
-      "name": "Fuzz Factor",
-      "text": "@[Beam] BEAM!! What a pleasant surprise! I Rx you happily my friend! How are you??",
-      "received_at": 1789686900
-    },
-    {
-      "name": "Bobabate 🅱️",
-      "text": "@[Beam] !!! 👋",
-      "received_at": 1789686900
-    },
-    {
-      "name": "Beam",
-      "text": "Hey Virus, do you copy? Fuzz, it's beam. Do you copy?....On your left.",
-      "received_at": 1789686840
-    },
-    {
-      "name": "Fuzz Factor",
-      "text": "@[Kars8086] Hi Kars, how are you? :)",
-      "received_at": 1789686660
-    },
-    {
-      "name": "Fuzz Factor",
-      "text": "@[🥦broccoli] @[🆒️TP-Subcooled] sup stars? :)",
-      "received_at": 1789686660
-    },
-    {
-      "name": "Fuzz Factor",
-      "text": "@[VIRUS CORE 1W] did you implement ai into the controller? :O",
-      "received_at": 1789686600
-    },
-    {
-      "name": "🆒️TP-Subcooled",
-      "text": "Evening",
-      "received_at": 1789686540
-    },
-    {
-      "name": "FaberVision🐊",
-      "text": "@[🥦broccoli] good evening!",
-      "received_at": 1789686540
-    },
-    {
-      "name": "🥦broccoli",
-      "text": "Evening mesh",
-      "received_at": 1789686480
-    },
-    {
-      "name": "VIRUS CORE 1W",
-      "text": "@[FLAN] Thanks FLAN!",
-      "received_at": 1789683600
-    },
-    {
-      "name": "VIRUS CORE 1W",
-      "text": "@[Fuzz Factor] LOL........KAAARRRRS!..... wonder if the spam is making a  migration?",
-      "received_at": 1789683600
-    },
-    {
-      "name": "FLAN",
-      "text": "@[VIRUS CORE 1W] screwed up or not, read you loud and clear.!",
-      "received_at": 1789683540
-    },
-    {
-      "name": "VIRUS CORE 1W",
-      "text": "@[Fuzz Factor] Thanks FUZZY!..... Yah \"too smart\"  power management  is now creating a problem....Weird 'cause I didn't  do anything.",
-      "received_at": 1789683480
-    },
-    {
-      "name": "Fuzz Factor",
-      "text": "@[VIRUS CORE 1W] I hope your node critter gets well soon :)",
-      "received_at": 1789683300
-    },
-    {
-      "name": "VIRUS CORE 1W",
-      "text": "Hey CORE!...... Node is doing some screwball shenanigans.... Send it!....One love!",
-      "received_at": 1789683120
-    },
-    {
-      "name": "Roger Va3hpr",
-      "text": "We are getting some light rain here in Etobicoke",
-      "received_at": 1789680540
-    },
-    {
-      "name": "Krycek",
-      "text": "@[scoates] Copied south of Picton.",
-      "received_at": 1789678740
-    },
-    {
-      "name": "scoates",
-      "text": "Hello from VIA Rail 67",
-      "received_at": 1789678620
-    },
-    {
-      "name": "Kars8086",
-      "text": "Good afternoon mesh ppls!",
-      "received_at": 1789677960
-    },
-    {
-      "name": "EAO",
-      "text": "@[Roger Va3hpr] rx from Dundas Station",
-      "received_at": 1789676400
-    },
-    {
-      "name": "🍀LKY.trk",
-      "text": "@[Roger Va3hpr] advert your node. For a direct comms",
-      "received_at": 1789671660
-    },
-    {
-      "name": "🍀LKY.trk",
-      "text": "@[Roger Va3hpr] rx from islington station",
-      "received_at": 1789671600
-    },
-    {
-      "name": "Roger Va3hpr",
-      "text": "@[MeshBOB] thx",
-      "received_at": 1789669140
-    },
-    {
-      "name": "MeshBOB",
-      "text": "@[Roger Va3hpr] test rx'd in pickering",
-      "received_at": 1789669080
-    },
-    {
-      "name": "Roger Va3hpr",
-      "text": "Test",
-      "received_at": 1789668960
-    },
-    {
-      "name": "FOX-V4ext",
-      "text": "@[Plprin2] recived in Brampton",
-      "received_at": 1789662960
-    },
-    {
-      "name": "FaberVision🐊",
-      "text": "@[Plprin2] hello! Received in Norval",
-      "received_at": 1789660980
-    },
-    {
-      "name": "Krycek",
-      "text": "@[Plprin2] received near Picton.",
-      "received_at": 1789660980
-    },
-    {
-      "name": "Plprin2",
-      "text": "Hello anybody!!",
-      "received_at": 1789660920
-    },
-    {
-      "name": "Tdot 🤖",
-      "text": "📣 Welcome! Try #help #test #jays. Please no bots in public, 3Byte in Canada, Repeaters use regions meshcore.ca/config/ Join discord.gg/wSHbeb86r4",
-      "received_at": 1789660800
-    },
-    {
-      "name": "VE3VVZ",
-      "text": "@[Rhino_001] welcome from Toronto East",
-      "received_at": 1789659000
-    },
-    {
-      "name": "Fuzz Factor GO",
-      "text": "@[Rhino_001] Hi & welcome!! :)",
-      "received_at": 1789658940
-    },
-    {
-      "name": "Fuzz Factor GO",
-      "text": "@[Rhino_001] Hi & welcome!! :)",
-      "received_at": 1789658940
-    },
-    {
-      "name": "Rhino_001",
-      "text": "Thank you, Toronto , North",
-      "received_at": 1789658880
-    },
-    {
-      "name": "Fuzz Factor GO",
-      "text": "@[FNA-1🌲👽] fun in da sun, starr!!",
-      "received_at": 1789658880
-    },
-    {
-      "name": "JF03",
-      "text": "@[Rhino_001] got you in Perinton (Rochester)",
-      "received_at": 1789658820
-    },
-    {
-      "name": "FaberVision🐊",
-      "text": "@[Rhino_001] hello! Welcome to the mesh 😁",
-      "received_at": 1789658820
-    },
-    {
-      "name": "Rhino_001",
-      "text": "Test 123",
-      "received_at": 1789658760
-    },
-    {
-      "name": "Rhino_001",
-      "text": "Hello would",
-      "received_at": 1789658760
-    },
-    {
-      "name": "FNA-0🌲👽",
-      "text": "Wah gwaan pon di mesh? 😂📡",
-      "received_at": 1789658460
-    },
-    {
-      "name": "Fuzz Factor GO",
-      "text": "@[🛩️Q400] chillen like villain, badman!",
-      "received_at": 1789658280
-    },
-    {
-      "name": "Dimebag",
-      "text": "Lmao",
-      "received_at": 1789657740
-    },
-    {
-      "name": "🛩️Q400",
-      "text": "@[Fuzz Factor GO] Nice to see you, my brotha",
-      "received_at": 1789653960
-    },
-    {
-      "name": "🛩️Q400",
-      "text": "@[Fuzz Factor GO] lol wha gwannnn pop caaaaaaan",
-      "received_at": 1789653900
-    },
-    {
-      "name": "Fuzz Factor GO",
-      "text": "@[🛩️Q400 T-Deck] lol!",
-      "received_at": 1789653780
-    },
-    {
-      "name": "🛩️Q400 T-Deck",
-      "text": "Morning mesh Rastas",
-      "received_at": 1789652520
-    },
-    {
-      "name": "parket",
-      "text": "@[Garfield] 🖐️",
-      "received_at": 1789651140
-    },
-    {
-      "name": "Bobabate 🅱️",
-      "text": "@[Garfield] Hello.",
-      "received_at": 1789650240
-    },
-    {
-      "name": "Garfield",
-      "text": "hello Toronto",
-      "received_at": 1789650180
-    },
-    {
-      "name": "Fuzz Factor GO",
-      "text": "Morning superstars! :)",
-      "received_at": 1789648980
-    },
-    {
-      "name": "va3rjs-1 🇨🇦",
-      "text": "@[Ricastro] heard in Northern Halton",
-      "received_at": 1789648980
-    },
-    {
-      "name": "Ricastro",
-      "text": "Mobile test",
-      "received_at": 1789648980
-    },
-    {
-      "name": "va3rjs-1 🇨🇦",
-      "text": "@[parket] yup, mayhave to go for a drive and see if i can see an outdoor node",
-      "received_at": 1789648500
-    },
-    {
-      "name": "parket",
-      "text": "@[va3rjs-1 🇨🇦] was worth trying anyway.",
-      "received_at": 1789648440
-    },
-    {
-      "name": "BUSHOUTDOORS_CANADA",
-      "text": "I’m on IG. @bushoutdoors_canada",
-      "received_at": 1789648200
-    },
-    {
-      "name": "va3rjs-1 🇨🇦",
-      "text": "@[parket] be nice if there was at least an email address for node owners in the node info……",
-      "received_at": 1789648140
-    },
-    {
-      "name": "va3rjs-1 🇨🇦",
-      "text": "@[parket] yes but no owner info….",
-      "received_at": 1789648080
-    },
-    {
-      "name": "parket",
-      "text": "@[va3rjs-1 🇨🇦] can you log into it without credentials?",
-      "received_at": 1789647960
-    },
-    {
-      "name": "va3rjs-1 🇨🇦",
-      "text": "Anyone know who owns the Swackhammer Hilltop repeater?",
-      "received_at": 1789647000
-    },
-    {
-      "name": "va3rjs-1 🇨🇦",
-      "text": "Good morning everyone",
-      "received_at": 1789646700
-    },
-    {
-      "name": "Paul VE3DKR",
-      "text": "Cloudy",
-      "received_at": 1789646340
-    },
-    {
-      "name": "Dimebag",
-      "text": "Hey what's up mesh.",
-      "received_at": 1789645980
-    },
-    {
-      "name": "Paul VE3DKR",
-      "text": "Morning",
-      "received_at": 1789645800
-    },
-    {
-      "name": "FOX-M1",
-      "text": "Good morning Meshers!",
-      "received_at": 1789645800
-    },
-    {
-      "name": "SonicKW",
-      "text": "@[Paul VE3DKR] welcome!",
-      "received_at": 1789645260
-    },
-    {
-      "name": "BUSHOUTDOORS_CANADA",
-      "text": "Good morning from Ajax Ont",
-      "received_at": 1789643340
-    },
-    {
-      "name": "N2YJJ",
-      "text": "Good morning from Middleport NY",
-      "received_at": 1789640880
-    },
-    {
-      "name": "🆒️TP-Subcooled",
-      "text": "@[base@catparty.ca] good morning Niagara",
-      "received_at": 1789640820
-    },
-    {
-      "name": "RoyalToast🌶️",
-      "text": "👀👀rip",
-      "received_at": 1789637700
-    },
-    {
-      "name": "neodriver",
-      "text": "Krab is dead until Saturday",
-      "received_at": 1789637700
-    },
-    {
-      "name": "RoyalToast🌶️",
-      "text": "Morning mesh",
-      "received_at": 1789637700
-    },
-    {
-      "name": "RoyalToast🌶️",
-      "text": "Morning krabs",
-      "received_at": 1789637640
-    },
-    {
-      "name": "🆒️TP-Subcooled",
-      "text": "@[neodriver] Good morning",
-      "received_at": 1789637400
-    },
-    {
-      "name": "neodriver",
-      "text": "Good morning mesh",
-      "received_at": 1789635060
-    },
-    {
-      "name": "Tdot 🤖",
-      "text": "📣 Welcome! Try #help #test #jays. Please no bots in public, 3Byte in Canada, Repeaters use regions meshcore.ca/config/ Join discord.gg/wSHbeb86r4",
-      "received_at": 1789617600
-    }
-  ],
+  "published_at": 1798417524,
+  "nodes": [],
+  "messages": [],
   "activity": {
     "since": 1789347600,
-    "through": 1789696800,
+    "through": 1798416000,
     "hours": [
       [
         1789347600,
@@ -2400,62 +257,633 @@
       ],
       [
         1789696800,
+        22
+      ],
+      [
+        1789700400,
+        3
+      ],
+      [
+        1789707600,
+        11
+      ],
+      [
+        1789711200,
+        1
+      ],
+      [
+        1789725600,
+        2
+      ],
+      [
+        1789729200,
+        6
+      ],
+      [
+        1789732800,
+        13
+      ],
+      [
+        1789736400,
+        33
+      ],
+      [
+        1789740000,
+        5
+      ],
+      [
+        1789743600,
+        19
+      ],
+      [
+        1789747200,
+        3
+      ],
+      [
+        1789761600,
+        3
+      ],
+      [
+        1789765200,
+        12
+      ],
+      [
+        1789768800,
+        1
+      ],
+      [
+        1789772400,
+        4
+      ],
+      [
+        1789776000,
+        4
+      ],
+      [
+        1789790400,
+        4
+      ],
+      [
+        1789801200,
+        1
+      ],
+      [
+        1789815600,
+        1
+      ],
+      [
+        1789819200,
+        6
+      ],
+      [
+        1789822800,
+        2
+      ],
+      [
+        1789826400,
+        6
+      ],
+      [
+        1789833600,
+        4
+      ],
+      [
+        1789840800,
+        4
+      ],
+      [
+        1789844400,
+        2
+      ],
+      [
+        1789855200,
+        7
+      ],
+      [
+        1789858800,
+        1
+      ],
+      [
+        1789866000,
+        2
+      ],
+      [
+        1789869600,
+        1
+      ],
+      [
+        1789876800,
+        2
+      ],
+      [
+        1789880400,
+        1
+      ],
+      [
+        1789905600,
+        6
+      ],
+      [
+        1789909200,
+        7
+      ],
+      [
+        1789912800,
+        2
+      ],
+      [
+        1789920000,
+        21
+      ],
+      [
+        1789923600,
+        3
+      ],
+      [
+        1789930800,
+        4
+      ],
+      [
+        1789938000,
+        37
+      ],
+      [
+        1789941600,
+        6
+      ],
+      [
+        1789945200,
+        3
+      ],
+      [
+        1789948800,
+        5
+      ],
+      [
+        1789956000,
+        5
+      ],
+      [
+        1789959600,
+        27
+      ],
+      [
+        1789963200,
+        2
+      ],
+      [
+        1789966800,
+        1
+      ],
+      [
+        1789984800,
+        1
+      ],
+      [
+        1789988400,
+        4
+      ],
+      [
+        1789992000,
+        1
+      ],
+      [
+        1789995600,
+        4
+      ],
+      [
+        1789999200,
+        11
+      ],
+      [
+        1790002800,
+        1
+      ],
+      [
+        1790006400,
+        3
+      ],
+      [
+        1790010000,
+        1
+      ],
+      [
+        1790013600,
+        3
+      ],
+      [
+        1790024400,
+        1
+      ],
+      [
+        1790028000,
+        16
+      ],
+      [
+        1790031600,
+        11
+      ],
+      [
+        1790035200,
+        2
+      ],
+      [
+        1790038800,
+        9
+      ],
+      [
+        1790042400,
+        1
+      ],
+      [
+        1790046000,
+        11
+      ],
+      [
+        1790049600,
+        1
+      ],
+      [
+        1790056800,
+        9
+      ],
+      [
+        1790064000,
+        1
+      ],
+      [
+        1790074800,
+        1
+      ],
+      [
+        1790078400,
+        7
+      ],
+      [
+        1790085600,
+        1
+      ],
+      [
+        1790089200,
+        1
+      ],
+      [
+        1790092800,
+        1
+      ],
+      [
+        1790100000,
+        1
+      ],
+      [
+        1790110800,
+        6
+      ],
+      [
+        1790114400,
+        2
+      ],
+      [
+        1790118000,
+        8
+      ],
+      [
+        1790121600,
+        6
+      ],
+      [
+        1790125200,
+        6
+      ],
+      [
+        1790128800,
+        2
+      ],
+      [
+        1790136000,
+        1
+      ],
+      [
+        1790139600,
+        1
+      ],
+      [
+        1790157600,
+        3
+      ],
+      [
+        1790161200,
+        12
+      ],
+      [
+        1790164800,
+        11
+      ],
+      [
+        1790168400,
+        3
+      ],
+      [
+        1790172000,
+        3
+      ],
+      [
+        1790175600,
+        2
+      ],
+      [
+        1790179200,
+        6
+      ],
+      [
+        1790186400,
+        9
+      ],
+      [
+        1790190000,
+        1
+      ],
+      [
+        1790193600,
+        7
+      ],
+      [
+        1790197200,
+        28
+      ],
+      [
+        1790200800,
+        2
+      ],
+      [
+        1790204400,
+        19
+      ],
+      [
+        1790208000,
+        9
+      ],
+      [
+        1790211600,
+        2
+      ],
+      [
+        1790215200,
+        2
+      ],
+      [
+        1790222400,
+        3
+      ],
+      [
+        1790226000,
+        3
+      ],
+      [
+        1790229600,
+        2
+      ],
+      [
+        1790244000,
+        3
+      ],
+      [
+        1790247600,
+        3
+      ],
+      [
+        1790251200,
+        2
+      ],
+      [
+        1790254800,
+        5
+      ],
+      [
+        1790258400,
+        7
+      ],
+      [
+        1790262000,
+        4
+      ],
+      [
+        1790265600,
+        3
+      ],
+      [
+        1790269200,
+        4
+      ],
+      [
+        1790276400,
+        1
+      ],
+      [
+        1790280000,
+        5
+      ],
+      [
+        1790283600,
+        31
+      ],
+      [
+        1790287200,
+        30
+      ],
+      [
+        1790294400,
+        9
+      ],
+      [
+        1790298000,
+        38
+      ],
+      [
+        1790301600,
+        11
+      ],
+      [
+        1790305200,
+        1
+      ],
+      [
+        1790308800,
+        9
+      ],
+      [
+        1790312400,
+        3
+      ],
+      [
+        1790319600,
+        1
+      ],
+      [
+        1790323200,
+        3
+      ],
+      [
+        1790326800,
+        3
+      ],
+      [
+        1790330400,
+        13
+      ],
+      [
+        1790334000,
+        4
+      ],
+      [
+        1790337600,
+        19
+      ],
+      [
+        1790341200,
+        20
+      ],
+      [
+        1790344800,
+        1
+      ],
+      [
+        1790348400,
+        5
+      ],
+      [
+        1790352000,
+        1
+      ],
+      [
+        1790355600,
+        8
+      ],
+      [
+        1790362800,
+        2
+      ],
+      [
+        1790366400,
+        15
+      ],
+      [
+        1790370000,
+        23
+      ],
+      [
+        1790373600,
+        17
+      ],
+      [
+        1790377200,
+        9
+      ],
+      [
+        1790380800,
+        16
+      ],
+      [
+        1790384400,
+        14
+      ],
+      [
+        1790388000,
+        5
+      ],
+      [
+        1790395200,
+        5
+      ],
+      [
+        1790409600,
+        3
+      ],
+      [
+        1790416800,
+        2
+      ],
+      [
+        1790420400,
+        3
+      ],
+      [
+        1790424000,
+        6
+      ],
+      [
+        1790427600,
+        20
+      ],
+      [
+        1790431200,
+        11
+      ],
+      [
+        1790434800,
+        7
+      ],
+      [
+        1790438400,
+        8
+      ],
+      [
+        1790442000,
+        6
+      ],
+      [
+        1790445600,
+        33
+      ],
+      [
+        1790449200,
+        5
+      ],
+      [
+        1790452800,
+        4
+      ],
+      [
+        1790460000,
+        2
+      ],
+      [
+        1790463600,
+        3
+      ],
+      [
+        1790467200,
+        8
+      ],
+      [
+        1790470800,
+        5
+      ],
+      [
+        1790474400,
+        14
+      ],
+      [
+        1790478000,
+        11
+      ],
+      [
+        1790481600,
+        1
+      ],
+      [
+        1790485200,
+        1
+      ],
+      [
+        1790503200,
         1
       ]
     ]
   },
-  "arrivals": [
-    {
-      "name": "WNYMeshcore Warsaw/Perr",
-      "position": [
-        42.74608,
-        -78.07622
-      ],
-      "first_seen": 1789685760
-    },
-    {
-      "name": "Pfarner Hill",
-      "position": [
-        42.62,
-        -78.74926
-      ],
-      "first_seen": 1789682460
-    },
-    {
-      "name": "St Mikes 🅱️",
-      "position": [
-        43.68519,
-        -79.4157
-      ],
-      "first_seen": 1789678440
-    },
-    {
-      "name": "JZroomserver",
-      "position": [
-        42.88436,
-        -78.7846
-      ],
-      "first_seen": 1789663500
-    },
-    {
-      "name": "Wright's Corners 1W Rep",
-      "position": [
-        43.21963,
-        -78.67769
-      ],
-      "first_seen": 1789657140
-    },
-    {
-      "name": "café/university ☕",
-      "position": [
-        43.66872,
-        -79.39414
-      ],
-      "first_seen": 1789644900
-    }
-  ],
+  "arrivals": [],
   "locations": {
-    "mapped": 228,
-    "unknown": 54
+    "mapped": 0,
+    "unknown": 0
   }
 }
