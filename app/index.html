@@ -2,29 +2,36 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="MeshCore messages and maps through your server, Bluetooth or USB.">
+  <meta name="description" content="Connect a MeshCore radio over Bluetooth or USB Serial to chat and view the map.">
   <meta name="referrer" content="no-referrer">
   <meta name="oak-session" content="">
   <title>Oak Mesh</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css?v=9c07b7a6501e">
   <link rel="stylesheet" href="sidebar.css?v=73c1cf659a4f"><link rel="stylesheet" href="vendor/leaflet.css?v=337bfca5cabd"><link rel="stylesheet" href="map.css?v=9960875e10f9">
   <script src="vendor/leaflet.js?v=db49d009c841" defer></script><script src="map.js?v=919c8f037fcb" defer></script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src https: http://127.0.0.1:* http://localhost:* http://[::1]:*; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><link rel="stylesheet" href="hosted.css?v=1a9d4ab0d4b6"><link rel="stylesheet" href="dark.css?v=5cd8d35910b6"><script type="module" src="connect-launch.mjs?v=1fbe21e88f97"></script></head>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src https: http://127.0.0.1:* http://localhost:* http://[::1]:*; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><link rel="stylesheet" href="hosted.css?v=55e192d8a245"><link rel="stylesheet" href="dark.css?v=5cd8d35910b6"><script type="module" src="connect-launch.mjs?v=feefba4fca61"></script></head>
 <body>
 <section id="connection-setup" aria-label="Choose a connection">
 <header class="launch-header"><a href="../">meshcast<span>.ca</span></a><a href="../heard.html#chat">Read public chat <span aria-hidden="true">↗</span></a></header>
-<div class="launch-intro"><img src="favicon.svg" alt="" width="56" height="56"><div><h1>Oak Mesh</h1><p>Connect a radio or use your home server.</p></div></div>
-<div class="connection-options">
-<section class="connection-card"><h2>Companion radio</h2>
+<div class="launch-intro"><img src="favicon.svg" alt="" width="56" height="56"><div><h1>Oak Mesh</h1><p>Connect your MeshCore radio.</p></div></div>
+<section class="connection-card" aria-label="Radio connection">
+<div id="radio-progress" hidden>
+  <span class="radio-spinner" aria-hidden="true"></span>
+  <div class="radio-step"><strong id="radio-device"></strong><div><span id="radio-stage" role="status"></span> <span id="radio-count"></span></div></div>
+  <span id="radio-elapsed" aria-hidden="true"></span>
+  <button id="radio-cancel" type="button">Cancel</button>
+  <progress id="radio-meter" hidden aria-label="Contacts loaded"></progress>
+</div>
 <div class="device-choices">
 <button id="choose-bluetooth" type="button" aria-describedby="bluetooth-note" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 6 13 11-6 5V2l6 5L5 18"/></svg>Bluetooth<span aria-hidden="true">→</span></button>
-<p id="bluetooth-note">Disconnect other apps first, then select your T1000-E or other MeshCore companion.</p>
+<p id="bluetooth-note">Disconnect other apps, then choose your MeshCore radio.</p>
 <button id="choose-usb" type="button" aria-describedby="usb-note" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V3m-3 3 3-3 3 3M6 10v4l6 3m6-9v4l-6 3"/><circle cx="6" cy="9" r="1"/><path d="M17 7h2v2h-2z"/><circle cx="12" cy="20" r="1"/></svg>USB Serial<span aria-hidden="true">→</span></button>
 <p id="usb-note">Use a data cable and USB companion firmware.</p>
-</div><p class="device-history">History stays in this browser. Keep the tab open to receive messages.</p></section>
-<section class="connection-card"><h2>Oak Mesh server</h2>
-<form id="server-form"><label for="server-url">Server address</label><input id="server-url" type="url" value="http://127.0.0.1:8765" required autocomplete="off" spellcheck="false"><label for="server-key">Website access key</label><input id="server-key" type="password" required autocomplete="off" placeholder="Paste access key"><button id="server-connect" type="submit" disabled>Connect to server <span aria-hidden="true">→</span></button></form>
-<details><summary>Where do I find my key?</summary><p>In the local Oak Mesh app, open Details, then Use from meshcast.ca and Create access key.</p><p>Use 127.0.0.1 on this computer or a reachable HTTPS address on another device. Change connection clears the key from this tab.</p></details></section>
-</div>
+</div><p class="device-history">History stays in this browser. Keep the tab open to receive messages.</p>
+<details id="server-options"><summary>Other connections</summary>
+<p>Use an Oak Mesh server if a computer running Oak Mesh is already connected to your radio.</p>
+<form id="server-form"><label for="server-url">Server address</label><input id="server-url" type="url" value="http://127.0.0.1:8765" required autocomplete="off" spellcheck="false"><label for="server-key">Server access key</label><input id="server-key" type="password" required autocomplete="off" placeholder="Paste access key"><button id="server-connect" type="submit" disabled>Connect to server <span aria-hidden="true">→</span></button></form>
+<details><summary>Where do I find my key?</summary><p>In the local Oak Mesh app, open Details, then Use from meshcast.ca and Create access key.</p><p>Use 127.0.0.1 on this computer or a reachable HTTPS address on another device. Change connection clears the key from this tab.</p></details>
+</details></section>
 <p id="setup-status" role="status">Loading connection options…</p>
 <p class="launch-privacy">Meshcast does not collect your chats or radio locations. Connecting leaves your radio settings unchanged.</p>
 </section>
@@ -43,7 +50,7 @@
     <p id="channel-status" role="status"></p>
   </form></details>
   <div class="section-label section-split"><span>Our radios</span><span id="owned-count">0</span></div><nav id="owned-nodes" aria-label="Our radios"></nav>
-  <div class="section-label section-split"><span>Heard</span><span id="contact-count">0</span></div><nav id="contacts" aria-label="Radios and senders heard over LoRa"></nav>
+  <div class="section-label section-split"><span id="contact-label">Heard</span><span id="contact-count">0</span></div><nav id="contacts" aria-label="Radios and senders heard over LoRa"></nav>
   </div>
 </aside>
 <main class="chat">

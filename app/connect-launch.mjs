@@ -1,4 +1,4 @@
-import {openRadio,BrowserRadio} from './browser-radio.mjs?v=a36c8a98eb15';
+import {openRadio,BrowserRadio} from './browser-radio.mjs?v=bf9445e3b392';
 const $=id=>document.getElementById(id);
 let adapter=null,scope='',launching=false;
 export function serverUrl(value){
@@ -25,11 +25,14 @@ export class ServerConnection {
 }
 function boot(){
   window.OakConnection={api:(path,data)=>adapter.api(path,data),storageKey:key=>'oak-client:'+scope+':'+key};
-  $('connection-setup').hidden=true;document.querySelector('.workspace').hidden=false;
   return new Promise((resolve,reject)=>{
     const script=document.createElement('script');
-    script.src='app.js?v=6535fcf46249';
-    script.onload=resolve;
+    script.src='app.js?v=007c8430a4e9';
+    script.onload=()=>{
+      $('connection-setup').hidden=true;
+      document.querySelector('.workspace').hidden=false;
+      resolve();
+    };
     script.onerror=()=>{
       script.remove();
       document.querySelector('.workspace').hidden=true;
@@ -39,6 +42,19 @@ function boot(){
     document.body.append(script);
   });
 }
+function showProgress(stage,{name,done,total}={}){
+  const panel=$('radio-progress');
+  if(name)$('radio-device').textContent=name;
+  if($('radio-stage').textContent!==stage)$('radio-stage').textContent=stage;
+  $('radio-count').textContent=done==null?'':total?done+' / '+total:String(done);
+  const meter=$('radio-meter');
+  meter.hidden=!total;
+  if(total){meter.max=total;meter.value=done;}
+  if(panel.hidden){
+    panel.hidden=false;
+    panel.scrollIntoView({block:'nearest'});
+  }
+}
 function setBusy(busy){
   launching=busy;
   $('choose-bluetooth').disabled=busy||!navigator.bluetooth;
@@ -47,12 +63,22 @@ function setBusy(busy){
 }
 async function start(mode){
   if(launching)return;
+  if(mode==='server')$('server-options').open=true;
   const button=$(mode==='server'?'server-connect':'choose-'+mode);
   const status=$('setup-status');
   button.after(status);
   status.textContent=mode==='server'?'Connecting to server…':'Choose your companion radio…';
   setBusy(true);
-  let link;
+  let link,timer,chatOpen=false;
+  const panel=$('radio-progress');
+  const progress=(stage,counts)=>{
+    if(!timer){
+      const started=performance.now();
+      $('radio-elapsed').textContent='0s';
+      timer=setInterval(()=>{$('radio-elapsed').textContent=Math.floor((performance.now()-started)/1000)+'s';},1000);
+    }
+    showProgress(stage,counts);
+  };
   try{
     if(mode==='server'){
       adapter=new ServerConnection($('server-url').value.trim(),$('server-key').value.trim());
@@ -62,27 +88,47 @@ async function start(mode){
       // Tab-scoped login survives refresh; it is never embedded in a URL or HTML asset.
       try{localStorage.setItem('oak-last-server',adapter.base);}catch(_){}
       try{sessionStorage.setItem('oak-active-server',JSON.stringify({base:adapter.base,key:adapter.key}));}catch(_){}
+      await boot();
     }else{
-      link=await openRadio(mode);status.textContent='Reading radio and saved messages…';
-      adapter=await new BrowserRadio(link,mode).initialize();scope='radio:'+adapter.key;
+      link=await openRadio(mode,progress);
+      await new BrowserRadio(link,mode).initialize({progress,openChat:async radio=>{
+        adapter=radio;
+        scope='radio:'+radio.key;
+        progress('Opening chat');
+        await boot();
+        chatOpen=true;
+        document.querySelector('.chat-header').after(panel);
+      }});
+      panel.hidden=true;
+      window.poll(true);
     }
-    await boot();$('server-key').value='';
+    $('server-key').value='';
   }catch(error){
     if(link)await (adapter||link).close().catch(()=>{});
+    if(chatOpen){
+      adapter.error=error.message||'Radio setup stopped.';
+      panel.classList.add('failed');
+      showProgress(adapter.error);
+      $('radio-cancel').textContent='Change connection';
+      window.poll(true);
+      return;
+    }
+    panel.hidden=true;
     adapter=null;
     try{sessionStorage.removeItem('oak-active-server');}catch(_){}
     status.textContent=error.name==='NotFoundError'?'No device selected.':error.message||'Could not connect.';
     status.scrollIntoView({block:'nearest'});
-  }finally{setBusy(false);}
+  }finally{clearInterval(timer);setBusy(false);}
 }
 if(typeof document!=='undefined'&&$('connection-setup')){
   try{$('server-url').value=serverUrl(localStorage.getItem('oak-last-server')||'http://127.0.0.1:8765');}catch(_){}
   $('server-form').addEventListener('submit',event=>{event.preventDefault();start('server');});
   $('choose-bluetooth').addEventListener('click',()=>start('bluetooth'));
   $('choose-usb').addEventListener('click',()=>start('usb'));
+  $('radio-cancel').addEventListener('click',()=>$('change-connection').click());
   setBusy(false);$('setup-status').textContent='';
   if(!navigator.bluetooth)$('bluetooth-note').textContent='Bluetooth is unavailable in this browser. Android Chrome supports it; iPhone Safari does not.';
-  if(!navigator.serial)$('usb-note').textContent='USB Serial is unavailable here. Use desktop Chrome/Edge, Bluetooth, or a server.';
+  if(!navigator.serial)$('usb-note').textContent='For USB Serial, open this page in desktop Chrome or Edge.';
   $('change-connection').addEventListener('click',async()=>{try{sessionStorage.removeItem('oak-active-server');}catch(_){}await adapter?.close();location.reload();});
   window.addEventListener('pagehide',()=>{adapter?.close().catch(()=>{});},{once:true});
   try{const saved=JSON.parse(sessionStorage.getItem('oak-active-server')||'null');if(saved&&typeof saved.key==='string'){ $('server-url').value=serverUrl(saved.base);$('server-key').value=saved.key;start('server');}}catch(_){}

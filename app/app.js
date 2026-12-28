@@ -112,6 +112,8 @@ function notifyMessage(message) {
   }
 }
 async function pollMessageNotifications() {
+  // Messages waiting on a companion at connection time belong to the opening history.
+  if (state.connection?.syncing) return;
   const latest = Math.max(0, ...state.conversations.map(c => c.latest_id));
   // Opening the app establishes a baseline, without notifying for saved history.
   if (notificationCursor === null) notificationCursor = latest;
@@ -253,13 +255,14 @@ function heardLabel(n) {
   if (n.self) return 'This radio';
   const relay = state?.roof_activity;
   if (n.id === relay?.id && relay.last_relay_seen && (!n.last_heard || relay.last_relay_seen > n.last_heard)) return 'Relay seen '+age(Date.now()/1000-relay.last_relay_seen)+' ago (inferred)';
-  if (!n.last_heard) return 'Not heard yet';
+  if (!n.last_heard) return state?.connection?.portable && n.public_key ? 'Saved contact · No messages here' : 'Not heard yet';
   return (n.time_basis === 'Message retrieved from radio' ? 'Retrieved ' : 'Heard ')+age(Date.now()/1000-n.last_heard)+' ago';
 }
 function rangeLabel(n) { return n.range_km == null ? 'range unknown' : '~'+n.range_km.toFixed(1)+' km'+(n.range_reference === 'home' ? ' from home' : ''); }
 function radioButton(n) {
   const button = node('button','nav-item node-item'+(selectedNode === n.id ? ' selected' : ''));
   button.type = 'button'; button.setAttribute('aria-pressed', String(selectedNode === n.id));
+  if (state.connection.portable) button.dataset.radioId = n.id;
   const text = node('span','nav-text'), title = node('span','node-title');
   title.append(node('strong','',n.name));
   const kind = n.self ? '↔' : n.type === 2 ? '⇄' : n.identity === 'Channel name only' ? '#' : '✉';
@@ -276,7 +279,7 @@ function radioButton(n) {
   if (n.self) observation.append(node('span','',state.connection.transport || 'Bluetooth'));
   else if (inferred) observation.append(ageCue(relay.last_relay_seen,'Relay seen (identity inferred)','~'));
   else if (n.last_heard) observation.append(ageCue(n.last_heard,n.time_basis === 'Message retrieved from radio' ? 'Retrieved from radio; actual reception time unknown' : 'Heard over LoRa','',n.conversation,messageActivity ? summary?.latest_id : 0));
-  else observation.append(node('span','','Not heard'));
+  else observation.append(node('span','',state.connection.portable && n.public_key ? 'Saved' : 'Not heard'));
   text.append(observation); button.append(text);
   if (summary && summary.latest_id > (seen[n.conversation] || 0) && n.conversation !== selected) button.append(node('span','unread','•'));
   button.title = [n.name,kindLabel,...n.badges,heardLabel(n)].join(' · ')+'. Select for details.';
@@ -339,6 +342,11 @@ function renderNav() {
   const filter = $('filter-radios').value.trim().toLowerCase();
   const key = JSON.stringify([filter,state.connection.transport,state.channels,state.nodes,state.roof_activity,state.conversations,selected,selectedNode,seen,Math.floor(Date.now()/1000/15)]);
   if (key === navKey) return; navKey = key;
+  const focusedRadio = state.connection.portable && document.activeElement?.dataset?.radioId;
+  if (state.connection.portable) {
+    $('contact-label').textContent = 'Contacts & senders';
+    $('contacts').setAttribute('aria-label','Saved contacts and message senders');
+  }
   $('channels').replaceChildren(...state.channels.map(c => navButton(c.id,c.name,c.private ? 'Private group' : 'Community channel',c.private ? '⌂' : '#')));
   const radios = (state.nodes || []).filter(n => !filter || n.name.toLowerCase().includes(filter) || n.public_key?.toLowerCase().includes(filter));
   const own = radios.filter(n => n.own);
@@ -347,6 +355,10 @@ function renderNav() {
   $('owned-count').textContent = own.length;
   $('contacts').replaceChildren(...(peers.length ? peers.map(radioButton) : [node('p','no-nodes',filter ? 'No other radios match.' : 'Listening for radios and messages…')]));
   $('contact-count').textContent = peers.length;
+  if (focusedRadio) {
+    const match = Array.from(document.querySelectorAll('.node-item')).find(el=>el.dataset.radioId===focusedRadio);
+    match?.focus({preventScroll:true});
+  }
 }
 function choose(id, nodeId=null) {
   $('directory-toggle').setAttribute('aria-expanded','false');
@@ -413,6 +425,14 @@ function updateTitle() {
   const channel = (state?.channels || []).find(c => c.id === selected);
   const direct = selected.startsWith('dm:');
   $('conversation-name').textContent = conversationName(selected);
+  if (state?.connection.syncing && !channel && !direct) {
+    $('composer').dataset.audience = '';
+    $('conversation-icon').textContent = '#';
+    $('conversation-description').textContent = 'Saved history';
+    $('audience').textContent = 'Draft only';
+    $('message').placeholder = 'Draft a message…';
+    return;
+  }
   $('composer').dataset.audience = direct ? 'direct' : channel?.private ? 'private' : 'public';
   $('conversation-icon').textContent = direct ? '↗' : channel?.private ? '⌂' : '#';
   $('conversation-description').textContent = direct ? 'Direct message' : channel?.private ? 'Private channel' : 'Public channel';
@@ -440,7 +460,8 @@ function renderState() {
   const pill = $('connection-pill'); pill.className = 'connection-pill '+connection.phase;
   pill.lastElementChild.textContent = connected ? 'Connected over '+(connection.transport || 'Bluetooth') : connection.phase === 'connecting' ? 'Connecting…' : 'Disconnected';
   $('connection-button').hidden = !!connection.portable && !connected;
-  $('clock-check').hidden = !state.clock_check || !connected;
+  $('clock-check').hidden = !state.clock_check || !connected || !!connection.syncing;
+  if (connection.portable) $('channel-form').parentElement.hidden = !!connection.syncing;
   if (!connected) $('clock-result').textContent = '';
   $('connection-button').textContent = connection.desired ? (connection.phase === 'connecting' ? 'Cancel connection' : 'Disconnect radio') : 'Connect radio';
   $('composer').dataset.offline = String(!connected);
@@ -458,7 +479,7 @@ function renderState() {
   if (state.radio.radio_freq) $('frequency').replaceChildren(document.createTextNode(state.radio.radio_freq.toFixed(3)+' '),node('small','','MHz'));
   $('profile').textContent = [state.radio.scope || '', (state.radio.radio_bw ?? '?')+' kHz','SF'+(state.radio.radio_sf ?? '?'),'CR'+(state.radio.radio_cr ?? '?')].join(' · ');
   $('firmware').textContent = state.radio.firmware || '—';
-  $('refresh').disabled = !connected;
+  $('refresh').disabled = !connected || !!connection.syncing;
   renderNav(); renderNodeDetails(); updateTitle(); updateComposer();
 }
 function senderColorClass(name) {
@@ -774,7 +795,7 @@ function deliveryLabel(status) {
 }
 function renderMessages() {
   const visibleRows = rows.filter(message=>!isBlockedMessage(message));
-  const key = JSON.stringify([rows,selected,query,limit,blockRules]);
+  const key = JSON.stringify([rows,selected,query,limit,blockRules,state?.connection?.syncing]);
   const replies = replyLinks(visibleRows);
   $('reply-guide').hidden = view !== 'messages' || !replies.size;
   if (key === renderKey) {markViewedConversationRead();refreshMessageAges();return;}
@@ -802,6 +823,10 @@ function renderMessages() {
   }
   if (rows.length && !visibleRows.length) {
     const empty = node('div','empty');empty.append(node('h3','','Messages hidden by your block list'));fragments.push(empty);
+  } else if (!rows.length && !query && state?.connection?.syncing) {
+    const empty = node('div','empty');
+    empty.append(node('h3','','No saved messages'),node('p','','You can write a draft while your radio loads.'));
+    fragments.push(empty);
   } else if (!rows.length) {
     const empty = node('div','empty'); empty.append(node('div','empty-icon',query ? '⌕' : '⌂'),node('h3','',query ? 'No matching messages' : 'A quiet channel, for now'),node('p','',query ? 'Try another word or clear the search.' : 'New messages appear here as your connected radio hears them.')); fragments.push(empty);
   }
@@ -935,8 +960,8 @@ function updateComposer() {
   $('byte-meter').className = length > max ? 'exceeded' : length >= max*.85 ? 'nearly-full' : '';
   $('message').setAttribute('aria-invalid',String(length>max));
   const validDest = state?.channels.some(c => c.id === selected) || state?.contacts.some(c => 'dm:'+c.public_key === selected && c.type === 1);
-  $('send').title = !validDest ? 'Select a messaging radio or channel' : state.connection.phase !== 'connected' ? 'Connect your radio to send' : length>max ? 'Shorten the message by '+(length-max)+' bytes' : 'Send to '+conversationName(selected);
-  $('send').disabled = busy || state?.connection.phase !== 'connected' || !validDest || !$('message').value.trim() || length>max;
+  $('send').title = state?.connection.syncing ? 'Wait for radio setup to finish' : !validDest ? 'Select a messaging radio or channel' : state.connection.phase !== 'connected' ? 'Connect your radio to send' : length>max ? 'Shorten the message by '+(length-max)+' bytes' : 'Send to '+conversationName(selected);
+  $('send').disabled = busy || state?.connection.phase !== 'connected' || state.connection.syncing || !validDest || !$('message').value.trim() || length>max;
   $('send').firstChild.textContent = busy ? 'Sending… ' : 'Send ';
 }
 async function poll(force=false) {
