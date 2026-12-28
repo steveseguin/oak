@@ -1,4 +1,4 @@
-import {openRadio,BrowserRadio} from './browser-radio.mjs';
+import {openRadio,BrowserRadio} from './browser-radio.mjs?v=a36c8a98eb15';
 const $=id=>document.getElementById(id);
 let adapter=null,scope='',launching=false;
 export function serverUrl(value){
@@ -23,13 +23,35 @@ export class ServerConnection {
   // Closing this browser must not disconnect the server's radio collector.
   async close(){}
 }
-async function boot(){
+function boot(){
   window.OakConnection={api:(path,data)=>adapter.api(path,data),storageKey:key=>'oak-client:'+scope+':'+key};
   $('connection-setup').hidden=true;document.querySelector('.workspace').hidden=false;
-  const script=document.createElement('script');script.src='app.js';script.onerror=()=>{$('connection-setup').hidden=false;$('setup-status').textContent='The app could not load. Reload to try again.';};document.body.append(script);
+  return new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src='app.js?v=6535fcf46249';
+    script.onload=resolve;
+    script.onerror=()=>{
+      script.remove();
+      document.querySelector('.workspace').hidden=true;
+      $('connection-setup').hidden=false;
+      reject(new Error('Chat could not load. Check your internet connection and try again.'));
+    };
+    document.body.append(script);
+  });
+}
+function setBusy(busy){
+  launching=busy;
+  $('choose-bluetooth').disabled=busy||!navigator.bluetooth;
+  $('choose-usb').disabled=busy||!navigator.serial;
+  $('server-connect').disabled=busy;
 }
 async function start(mode){
-  if(launching)return;launching=true;$('setup-status').textContent=mode==='server'?'Connecting to server…':'Choose your companion radio…';
+  if(launching)return;
+  const button=$(mode==='server'?'server-connect':'choose-'+mode);
+  const status=$('setup-status');
+  button.after(status);
+  status.textContent=mode==='server'?'Connecting to server…':'Choose your companion radio…';
+  setBusy(true);
   let link;
   try{
     if(mode==='server'){
@@ -41,20 +63,24 @@ async function start(mode){
       try{localStorage.setItem('oak-last-server',adapter.base);}catch(_){}
       try{sessionStorage.setItem('oak-active-server',JSON.stringify({base:adapter.base,key:adapter.key}));}catch(_){}
     }else{
-      link=await openRadio(mode);$('setup-status').textContent='Reading radio and saved messages…';
+      link=await openRadio(mode);status.textContent='Reading radio and saved messages…';
       adapter=await new BrowserRadio(link,mode).initialize();scope='radio:'+adapter.key;
     }
-    $('server-key').value='';await boot();
-  }catch(error){if(link)await link.close().catch(()=>{});adapter=null;try{sessionStorage.removeItem('oak-active-server');}catch(_){}$('setup-status').textContent=error.name==='NotFoundError'?'No device selected.':error.message||'Could not connect.';}
-  finally{launching=false;}
+    await boot();$('server-key').value='';
+  }catch(error){
+    if(link)await (adapter||link).close().catch(()=>{});
+    adapter=null;
+    try{sessionStorage.removeItem('oak-active-server');}catch(_){}
+    status.textContent=error.name==='NotFoundError'?'No device selected.':error.message||'Could not connect.';
+    status.scrollIntoView({block:'nearest'});
+  }finally{setBusy(false);}
 }
 if(typeof document!=='undefined'&&$('connection-setup')){
   try{$('server-url').value=serverUrl(localStorage.getItem('oak-last-server')||'http://127.0.0.1:8765');}catch(_){}
   $('server-form').addEventListener('submit',event=>{event.preventDefault();start('server');});
   $('choose-bluetooth').addEventListener('click',()=>start('bluetooth'));
   $('choose-usb').addEventListener('click',()=>start('usb'));
-  $('choose-bluetooth').disabled=!navigator.bluetooth;$('choose-usb').disabled=!navigator.serial;
-  $('server-connect').disabled=false;$('setup-status').textContent='';
+  setBusy(false);$('setup-status').textContent='';
   if(!navigator.bluetooth)$('bluetooth-note').textContent='Bluetooth is unavailable in this browser. Android Chrome supports it; iPhone Safari does not.';
   if(!navigator.serial)$('usb-note').textContent='USB Serial is unavailable here. Use desktop Chrome/Edge, Bluetooth, or a server.';
   $('change-connection').addEventListener('click',async()=>{try{sessionStorage.removeItem('oak-active-server');}catch(_){}await adapter?.close();location.reload();});

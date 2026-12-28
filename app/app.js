@@ -15,6 +15,128 @@ try { seen = JSON.parse(localStorage.getItem(storageKey('oak-seen')) || '{}'); }
 try { drafts = JSON.parse(sessionStorage.getItem(storageKey('oak-drafts')) || '{}'); } catch (_) {}
 try { draftRequests = JSON.parse(sessionStorage.getItem(storageKey('oak-draft-requests')) || '{}'); } catch (_) {}
 const enc = new TextEncoder();
+let notificationCursor = null, notificationFailure = '';
+let alertPageEnd = 0;
+let systemNotifications = false;
+const unreadNotifications = new Map();
+const notificationIcon = document.querySelector('link[rel="icon"]');
+const normalIcon = notificationIcon.href;
+const unreadIcon = new URL('favicon-unread.svg', normalIcon).href;
+try {systemNotifications = localStorage.getItem(storageKey('oak-notifications')) === 'true';} catch (_) {}
+function qualifiesForNotification(message) {
+  if (message.direction !== 'in' || isBlockedMessage(message)) return false;
+  const owned = (state?.nodes || []).filter(n => n.own || n.self);
+  const keys = new Set(owned.map(n => n.public_key || n.id));
+  if (state?.radio.public_key) keys.add(state.radio.public_key);
+  const names = new Set(owned.map(n => n.name.trim().toLowerCase()));
+  if (state?.radio.name) names.add(state.radio.name.trim().toLowerCase());
+  for (const contact of state?.contacts || []) {
+    if (keys.has(contact.public_key) && contact.adv_name) names.add(contact.adv_name.trim().toLowerCase());
+  }
+  const sender = message.sender.trim().toLowerCase();
+  if (message.conversation.startsWith('dm:')) {
+    // Incoming DMs were decrypted by the connected radio. Unresolved senders
+    // may be key prefixes; suppress prefixes belonging to any owned radio too.
+    return !Array.from(keys).some(key => key && (key === sender || (sender.length >= 12 && key.startsWith(sender))));
+  }
+  // Channel names and @mentions are self-reported, not authenticated identities.
+  if (!message.conversation.startsWith('channel:') || names.has(sender) || keys.has(sender)) return false;
+  const recipient = leadingRecipient(message);
+  return !!recipient && names.has(recipient);
+}
+function updateNotificationBadge() {
+  const panel = $('messages');
+  const reading = !document.hidden && document.hasFocus() && view === 'messages' && !panel.hidden;
+  const viewport = reading ? panel.getBoundingClientRect() : null;
+  const visible = new Set();
+  if (reading) {
+    for (const el of panel.querySelectorAll('details[data-message-id]')) {
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom > viewport.top && rect.top < viewport.bottom) visible.add(Number(el.dataset.messageId));
+    }
+  }
+  let earlier = 0;
+  for (const [id, message] of unreadNotifications) {
+    if (isBlockedMessage(message) || (message.conversation === selected && visible.has(id))) unreadNotifications.delete(id);
+    else if (message.conversation === selected && id < rows[0]?.id) earlier = Math.max(earlier, id);
+  }
+  const jump = $('alert-jump');
+  jump.hidden = view !== 'messages' || !!query || !(alertPageEnd || earlier);
+  if (!jump.hidden) {
+    const label = alertPageEnd ? 'Back to latest' : 'View earlier alert';
+    if (jump.textContent !== label) jump.textContent = label;
+    jump.value = String(earlier);
+  }
+  const href = unreadNotifications.size ? unreadIcon : normalIcon;
+  if (notificationIcon.href !== href) notificationIcon.href = href;
+}
+function renderNotificationSettings() {
+  const supported = typeof Notification !== 'undefined' && window.isSecureContext;
+  const permission = supported ? Notification.permission : 'unavailable';
+  const enabled = systemNotifications && permission === 'granted';
+  $('notifications-toggle').textContent = enabled ? 'Disable system notifications' : 'Enable system notifications';
+  $('notifications-toggle').disabled = !supported || permission === 'denied';
+  $('notifications-toggle').setAttribute('aria-pressed', String(enabled));
+  $('notifications-status').textContent = notificationFailure || (!supported
+    ? 'System notifications need a supported browser on HTTPS or localhost. The tab dot still works.'
+    : permission === 'denied' ? 'Notifications are blocked in this browser’s site settings. The tab dot still works.'
+    : enabled ? 'System notifications are on. Keep this app open to receive messages.'
+    : 'System notifications are off. The tab dot still works while this app is open.');
+}
+async function toggleSystemNotifications() {
+  notificationFailure = '';
+  if (systemNotifications && Notification.permission === 'granted') systemNotifications = false;
+  else {
+    try {systemNotifications = (await Notification.requestPermission()) === 'granted';}
+    catch (_) {notificationFailure = 'This browser could not enable system notifications. The tab dot still works.';}
+  }
+  try {localStorage.setItem(storageKey('oak-notifications'), String(systemNotifications));} catch (_) {}
+  renderNotificationSettings();
+}
+function notifyMessage(message) {
+  unreadNotifications.set(message.id, message);
+  if (!systemNotifications || typeof Notification === 'undefined' || Notification.permission !== 'granted') return;
+  try {
+    const notification = new Notification('Oak Mesh · '+messageSenderName(message), {
+      body: message.text, icon: normalIcon,
+      tag: storageKey('oak-message-'+message.id),
+    });
+    notification.onclick = () => {
+      window.focus();
+      query = ''; $('search').value = '';
+      choose(message.conversation);
+      notification.close();
+    };
+  } catch (_) {
+    notificationFailure = 'System notifications could not be displayed in this browser. The tab dot still works.';
+  }
+}
+async function pollMessageNotifications() {
+  const latest = Math.max(0, ...state.conversations.map(c => c.latest_id));
+  // Opening the app establishes a baseline, without notifying for saved history.
+  if (notificationCursor === null) notificationCursor = latest;
+  if (latest > notificationCursor) {
+    const incoming = [];
+    let before = latest + 1;
+    // Read all new conversations, including while viewing the map or searching.
+    // Page backwards so bursts larger than one page are not silently dropped.
+    while (before > notificationCursor + 1) {
+      const page = await api('/api/messages?limit=500&before='+before);
+      if (!page.messages.length) break;
+      incoming.push(...page.messages.filter(m => m.id > notificationCursor));
+      const oldest = page.messages[0].id;
+      if (oldest >= before) throw new Error('Message notification pagination did not advance.');
+      before = oldest;
+      if (page.messages.length < 500) break;
+    }
+    for (const message of incoming.sort((a,b) => a.id-b.id)) {
+      if (qualifiesForNotification(message)) notifyMessage(message);
+    }
+    notificationCursor = latest;
+  }
+  updateNotificationBadge();
+  renderNotificationSettings();
+}
 function dateLabel(stamp) {
   if (!stamp) return 'Unknown local date';
   const date = new Date(stamp*1000), today = new Date(), yesterday = new Date();
@@ -70,8 +192,19 @@ function refreshMessageAges() {
   }
   for (const day of $('messages').querySelectorAll('[data-day-stamp]')) day.textContent = dateLabel(Number(day.dataset.dayStamp));
 }
+function nearLatest() {
+  const list = $('messages');
+  return list.scrollHeight - list.scrollTop - list.clientHeight < 28;
+}
 function markViewedConversationRead() {
-  if (document.hidden || view !== 'messages' || query || !rows.length || $('messages').hidden) return;
+  const jump = $('latest');
+  jump.hidden = view !== 'messages' || !!query || !!alertPageEnd || nearLatest() || selected.startsWith('node:');
+  if (!jump.hidden) {
+    const unseen = rows.filter(m => m.direction === 'in' && m.id > (seen[selected] || 0) && !isBlockedMessage(m));
+    jump.textContent = unseen.length ? unseen.length+' new ↓' : 'Latest ↓';
+    return;
+  }
+  if (document.hidden || view !== 'messages' || query || alertPageEnd || !rows.length || $('messages').hidden) return;
   const latest = rows[rows.length-1];
   if (latest.conversation !== selected) return;
   if (latest.id > (seen[selected] || 0)) {
@@ -130,7 +263,7 @@ function radioButton(n) {
   const text = node('span','nav-text'), title = node('span','node-title');
   title.append(node('strong','',n.name));
   const kind = n.self ? '↔' : n.type === 2 ? '⇄' : n.identity === 'Channel name only' ? '#' : '✉';
-  const kindLabel = n.self ? 'This radio · Bluetooth' : n.type === 2 ? 'Repeater' : n.identity || 'Radio contact';
+  const kindLabel = n.self ? 'This radio · '+(state.connection.transport || 'Bluetooth') : n.type === 2 ? 'Repeater' : n.identity || 'Radio contact';
   const icon = node('span','nav-symbol radio-kind',kind); icon.setAttribute('aria-hidden','true');
   icon.title = kindLabel;
   button.append(icon);
@@ -140,7 +273,7 @@ function radioButton(n) {
   const messageActivity = n.time_basis === 'Message retrieved from radio' || n.time_basis === 'LoRa message';
   const relay = state?.roof_activity;
   const inferred = n.id === relay?.id && relay.last_relay_seen && (!n.last_heard || relay.last_relay_seen > n.last_heard);
-  if (n.self) observation.append(node('span','','Bluetooth'));
+  if (n.self) observation.append(node('span','',state.connection.transport || 'Bluetooth'));
   else if (inferred) observation.append(ageCue(relay.last_relay_seen,'Relay seen (identity inferred)','~'));
   else if (n.last_heard) observation.append(ageCue(n.last_heard,n.time_basis === 'Message retrieved from radio' ? 'Retrieved from radio; actual reception time unknown' : 'Heard over LoRa','',n.conversation,messageActivity ? summary?.latest_id : 0));
   else observation.append(node('span','','Not heard'));
@@ -170,7 +303,7 @@ function renderNodeDetails() {
     });
     const close = node('button','quiet','Close'); close.type='button';
     close.addEventListener('click', () => {
-      if (selected.startsWith('node:')) choose('channel:1');
+      if (selected.startsWith('node:')) choose(lastConversation);
       else {selectedNode=null;saveSelection();renderNodeDetails();renderNav();}
     });
     title.append(toggle,close); panel.replaceChildren(title,body); panel.dataset.nodeId=n.id;
@@ -203,14 +336,16 @@ function renderNodeDetails() {
   panel.querySelector('.node-detail-body').replaceChildren(...content);
 }
 function renderNav() {
-  const key = JSON.stringify([state.channels,state.nodes,state.roof_activity,state.conversations,selected,selectedNode,seen,Math.floor(Date.now()/1000/15)]);
+  const filter = $('filter-radios').value.trim().toLowerCase();
+  const key = JSON.stringify([filter,state.connection.transport,state.channels,state.nodes,state.roof_activity,state.conversations,selected,selectedNode,seen,Math.floor(Date.now()/1000/15)]);
   if (key === navKey) return; navKey = key;
   $('channels').replaceChildren(...state.channels.map(c => navButton(c.id,c.name,c.private ? 'Private group' : 'Community channel',c.private ? '⌂' : '#')));
-  const own = (state.nodes || []).filter(n => n.own);
-  const peers = (state.nodes || []).filter(n => !n.own).sort((a,b) => (b.last_heard || 0)-(a.last_heard || 0) || a.name.localeCompare(b.name));
+  const radios = (state.nodes || []).filter(n => !filter || n.name.toLowerCase().includes(filter) || n.public_key?.toLowerCase().includes(filter));
+  const own = radios.filter(n => n.own);
+  const peers = radios.filter(n => !n.own).sort((a,b) => (b.last_heard || 0)-(a.last_heard || 0) || a.name.localeCompare(b.name));
   $('owned-nodes').replaceChildren(...own.map(radioButton));
   $('owned-count').textContent = own.length;
-  $('contacts').replaceChildren(...(peers.length ? peers.map(radioButton) : [node('p','no-nodes','Listening for radios and messages…')]));
+  $('contacts').replaceChildren(...(peers.length ? peers.map(radioButton) : [node('p','no-nodes',filter ? 'No other radios match.' : 'Listening for radios and messages…')]));
   $('contact-count').textContent = peers.length;
 }
 function choose(id, nodeId=null) {
@@ -220,6 +355,7 @@ function choose(id, nodeId=null) {
   selectedNode = nodeId;
   drafts[selected] = $('message').value;
   selected = id; limit = 100; renderKey = ''; rows = [];
+  alertPageEnd = 0; $('alert-jump').hidden = true;
   if (!id.startsWith('node:')) lastConversation = id;
   saveSelection();
   $('message').value = drafts[id] || '';
@@ -250,8 +386,12 @@ function updateTitle() {
   $('view-map').setAttribute('aria-pressed', String(mapView));
   $('map-view').hidden = !mapView;
   $('messages').hidden = mapView;
-  if (mapView) $('reply-guide').hidden = true;
+  $('find-bar').hidden = mapView || selected.startsWith('node:') || $('find-messages').getAttribute('aria-expanded') !== 'true';
+  $('find-messages').hidden = selected.startsWith('node:');
+  $('text-size').hidden = selected.startsWith('node:');
+  $('latest').hidden = mapView || !!query || !!alertPageEnd || nearLatest() || selected.startsWith('node:');
   if (mapView) {
+    $('reply-guide').hidden = true; $('alert-jump').hidden = true;
     $('composer').hidden = true; $('export').hidden = true;
     $('search-banner').hidden = true; $('node-details').hidden = true;
     $('conversation-name').textContent = 'Radio map';
@@ -273,9 +413,10 @@ function updateTitle() {
   const channel = (state?.channels || []).find(c => c.id === selected);
   const direct = selected.startsWith('dm:');
   $('conversation-name').textContent = conversationName(selected);
+  $('composer').dataset.audience = direct ? 'direct' : channel?.private ? 'private' : 'public';
   $('conversation-icon').textContent = direct ? '↗' : channel?.private ? '⌂' : '#';
-  $('conversation-description').textContent = direct ? 'Encrypted direct conversation' : channel?.private ? 'Private household channel' : 'Public community channel';
-  $('audience').textContent = direct ? 'Private · recipient only' : channel?.private ? 'Private · channel key holders only' : 'Public · anyone nearby can read';
+  $('conversation-description').textContent = direct ? 'Direct message' : channel?.private ? 'Private channel' : 'Public channel';
+  $('audience').textContent = direct ? 'Direct to '+conversationName(selected) : channel?.private ? 'Private · key holders only' : 'Public · anyone nearby can read';
   $('message').placeholder = 'Message '+conversationName(selected)+'…';
 }
 function age(seconds) { if (seconds < 60) return Math.max(0,Math.floor(seconds))+'s'; if (seconds < 3600) return Math.floor(seconds/60)+'m'; return Math.floor(seconds/3600)+'h '+Math.floor(seconds%3600/60)+'m'; }
@@ -298,12 +439,18 @@ function renderState() {
   $('radio-name').textContent = state.radio.name || 'Radio';
   const pill = $('connection-pill'); pill.className = 'connection-pill '+connection.phase;
   pill.lastElementChild.textContent = connected ? 'Connected over '+(connection.transport || 'Bluetooth') : connection.phase === 'connecting' ? 'Connecting…' : 'Disconnected';
+  $('connection-button').hidden = !!connection.portable && !connected;
+  $('clock-check').hidden = !state.clock_check || !connected;
+  if (!connected) $('clock-result').textContent = '';
   $('connection-button').textContent = connection.desired ? (connection.phase === 'connecting' ? 'Cancel connection' : 'Disconnect radio') : 'Connect radio';
+  $('composer').dataset.offline = String(!connected);
   const banner = $('connection-banner'); banner.className = 'banner'+(connected ? ' connected' : '');
-  banner.textContent = connected ? '●  '+state.radio.name+' · Connected' : connection.error || (connection.phase === 'connecting' ? 'Connecting to radio…' : 'Disconnected · saved chats available');
+  banner.hidden = connected;
+  banner.textContent = connected ? '' : connection.error || (connection.phase === 'connecting' ? 'Connecting to radio…' : 'Disconnected · saved chats available');
   renderRoofStatus();
   const core = state.stats.core || {}, packets = state.stats.packets || {}, radio = state.stats.radio || {};
   $('battery').textContent = core.battery_mv ? (core.battery_mv/1000).toFixed(2)+' V' : '—';
+  $('uptime').parentElement.hidden = core.uptime_secs == null;
   $('uptime').textContent = core.uptime_secs != null ? age(core.uptime_secs) : '—';
   $('rx').textContent = packets.recv ?? '—'; $('tx').textContent = packets.sent ?? '—';
   $('snr').textContent = radio.last_snr != null ? radio.last_snr+' dB' : '—';
@@ -527,16 +674,103 @@ function earlierContext(message, openContexts, content) {
   content.querySelector('.message-meta').append(info);
   return deck;
 }
+function appendMatch(el, text) {
+  if (!query) {el.append(text);return;}
+  const match = new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'giu');
+  let start = 0;
+  for (const hit of text.matchAll(match)) {
+    el.append(text.slice(start,hit.index),node('mark','',hit[0]));
+    start = hit.index+hit[0].length;
+  }
+  el.append(text.slice(start));
+}
 function messageBubble(text, senderName) {
   const bubble = node('span','bubble '+senderColorClass(senderName));
   let end = 0;
   for (const mention of messageMentions(text)) {
-    const tag = node('span','message-mention '+senderColorClass(mention.name),mention.token);
-    bubble.append(text.slice(end,mention.start),tag);
+    const tag = node('span','message-mention '+senderColorClass(mention.name));
+    appendMatch(tag,mention.token);
+    appendMatch(bubble,text.slice(end,mention.start));
+    bubble.append(tag);
     end = mention.end;
   }
-  bubble.append(text.slice(end));
+  appendMatch(bubble,text.slice(end));
   return bubble;
+}
+function messageMapMatch(message, data) {
+  // Never promote a channel name to an authenticated identity or route.
+  const radios = [...data.nodes,...data.unlocated].filter(n => /^[a-f0-9]{64}$/i.test(n.id));
+  const sender = message.sender.trim().toLowerCase();
+  const inferred = message.conversation.startsWith('channel:');
+  const matches = radios.filter(n => inferred ? n.name.trim().toLowerCase() === sender :
+    /^[a-f0-9]{12,64}$/i.test(sender) && n.id.toLowerCase().startsWith(sender));
+  if (matches.length !== 1) return {reason:matches.length ? 'Sender location ambiguous: multiple radios match.' : 'Sender location unknown.'};
+  const radio = matches[0];
+  if (!radio.position) return {reason:'Sender location unknown: no reported map position.'};
+  return {radio,inferred};
+}
+function messageMapRange(radio, data) {
+  const home = data.nodes.find(n => n.position_basis === 'Private roof reference');
+  const origin = home?.position || data.topology?.receiver?.position;
+  if (!origin || !radio.position) return '';
+  const [lat1,lon1,lat2,lon2] = [...origin,...radio.position].map(value => value*Math.PI/180);
+  const delta = lon2-lon1;
+  const h = Math.sin((lat2-lat1)/2)**2+Math.cos(lat1)*Math.cos(lat2)*Math.sin(delta/2)**2;
+  const km = 6371*2*Math.asin(Math.sqrt(Math.min(1,Math.max(0,h))));
+  const bearing = (Math.atan2(Math.sin(delta)*Math.cos(lat2),
+    Math.cos(lat1)*Math.sin(lat2)-Math.sin(lat1)*Math.cos(lat2)*Math.cos(delta))*180/Math.PI+360)%360;
+  const direction = ['N','NE','E','SE','S','SW','W','NW'][Math.round(bearing/45)%8];
+  return (km < 0.05 ? '<0.1 km' : direction+' · ~'+km.toFixed(1)+' km')+(home ? ' from home' : ' from receiver');
+}
+async function showMessageOnMap(id) {
+  $('directory-toggle').setAttribute('aria-expanded','false');
+  selectedNode=id; view='map'; updateTitle(); renderNav(); showError('');
+  // Keep the conversation, search, draft and expanded message in place.
+  try {
+    await radioMap.open();
+    if (view === 'map' && selectedNode === id) radioMap.focusNode(id);
+  } catch (err) {showError('Map unavailable. '+err.message);}
+}
+let messageMapLookup = null;
+async function renderMessageLocation(message, panel) {
+  panel.replaceChildren(node('span','','Looking up sender location…'));
+  try {
+    // Share concurrent disclosure lookups; use fresh local observations on reopening.
+    if (!messageMapLookup) messageMapLookup=api('/api/map').finally(()=>{messageMapLookup=null;});
+    const data = await messageMapLookup;
+    const match = messageMapMatch(message,data);
+    if (!match.radio) {panel.replaceChildren(node('span','',match.reason));return;}
+    const range = messageMapRange(match.radio,data);
+    const button = node('button','quiet message-map-link','Show on map'+(range ? ' · '+range : ''));
+    button.type='button';
+    button.setAttribute('aria-label','Show '+match.radio.name+' on map'+(range ? ' · '+range : ''));
+    button.addEventListener('click',()=>showMessageOnMap(match.radio.id));
+    const notes = [];
+    if (match.inferred) notes.push('Name match only (inferred)');
+    notes.push(match.radio.position_observed_at ? 'Position received '+new Date(match.radio.position_observed_at*1000).toLocaleString() : 'Position age unknown');
+    notes.push('Reported position may be old; distance is straight-line.');
+    panel.replaceChildren(button,node('span','message-location-note',notes.join(' · ')));
+  } catch (_) {panel.replaceChildren(node('span','','Sender location unavailable. Close and reopen details to retry.'));}
+}
+function replyTo(message) {
+  if (message.conversation !== selected || view !== 'messages') return;
+  const field = $('message'), name = messageSenderName(message).trim();
+  if (!name || /[\]\r\n]/.test(name)) return;
+  const prefix = '@['+name+'] ';
+  if (!field.value.startsWith(prefix)) {
+    field.value = prefix+field.value;
+    field.dispatchEvent(new Event('input'));
+  }
+  if (query) closeSearch();
+  field.focus();
+  field.setSelectionRange(field.value.length,field.value.length);
+}
+function deliveryLabel(status) {
+  if (status?.startsWith('Accepted by radio')) return 'Accepted by radio';
+  if (status === 'Acknowledged by recipient') return 'Acknowledged';
+  if (status === 'Awaiting acknowledgement') return 'Awaiting ack';
+  if (/unconfirmed/i.test(status)) return 'Unconfirmed';
+  return status;
 }
 function renderMessages() {
   const visibleRows = rows.filter(message=>!isBlockedMessage(message));
@@ -544,7 +778,8 @@ function renderMessages() {
   const replies = replyLinks(visibleRows);
   $('reply-guide').hidden = view !== 'messages' || !replies.size;
   if (key === renderKey) {markViewedConversationRead();refreshMessageAges();return;}
-  const panel = $('messages'); const wasBottom = panel.scrollHeight-panel.scrollTop-panel.clientHeight < 90;
+  const panel = $('messages'); const wasBottom = nearLatest();
+  if (query) $('search-banner').textContent = visibleRows.length+(rows.length >= limit ? '+' : '')+(visibleRows.length === 1 ? ' match' : ' matches');
   const openDetails = new Set(Array.from(panel.querySelectorAll('details[data-message-id][open]'), el => el.dataset.messageId));
   const openContexts = new Set(Array.from(panel.querySelectorAll('[data-context-key]')).filter(el=>el.dataset.open === 'true').map(el=>el.dataset.contextKey));
   const focusedMessage = panel.contains(document.activeElement) ? document.activeElement.closest('details[data-message-id]')?.dataset.messageId : null;
@@ -591,10 +826,25 @@ function renderMessages() {
     content.open = openDetails.has(String(message.id));
     summary.title = 'Click for message details';
     const clock = ageCue(stamp,message.direction === 'in' ? 'Saved on this computer; radio may have queued this message' : 'Submitted on this computer','',message.conversation,message.id);
-    meta.append(node('strong','',sender),clock);
+    const name = node('strong','',sender);
+    meta.append(name,clock);
+    if (stamp) {
+      const at = new Date(stamp*1000);
+      const local = node('time','message-time',at.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}));
+      local.dateTime = at.toISOString();
+      local.title = (message.direction === 'out' ? 'Submitted ' : 'Saved ')+at.toLocaleString();
+      meta.append(local);
+    }
     const bubble = node('span','bubble '+senderColorClass(senderName));
     const body = messageBubble(message.text,senderName); body.className = 'message-text';
-    bubble.append(meta,body); summary.append(bubble);
+    bubble.append(meta,body);
+    if (message.direction === 'out' && message.status) {
+      const delivery = node('span','delivery',deliveryLabel(message.status));
+      delivery.title = message.status;
+      delivery.dataset.warning = String(/unconfirmed|failed|no acknowledgement/i.test(message.status) && !message.status.startsWith('Accepted by radio'));
+      bubble.append(delivery);
+    }
+    summary.append(bubble);
     content.append(summary);
     const details = [message.status,(message.direction === 'in' ? 'Saved locally: ' : 'Submitted locally: ')+(stamp ? new Date(stamp*1000).toLocaleString() : 'unknown')];
     if (parent) details.push('Likely reply to '+messageSenderName(parent).trim()+' (inferred from @mentions)');
@@ -604,6 +854,12 @@ function renderMessages() {
       if (message.hops != null) details.push(message.hops+' observed relay'+(message.hops === 1 ? '' : 's'));
     }
     content.append(node('div','message-note',details.join(' · ')));
+    if (message.direction === 'in') {
+      const location = node('div','message-location');
+      content.append(location);
+      content.addEventListener('toggle',()=>{if (content.open) renderMessageLocation(message,location);});
+      if (content.open) renderMessageLocation(message,location);
+    }
     if (message.direction === 'in' && message.conversation.startsWith('channel:')) {
       const actions = node('div','message-block-actions');
       for (const [mode,label] of [['acks','Hide auto acknowledgements'],['all','Block sender']]) {
@@ -613,9 +869,35 @@ function renderMessages() {
       }
       content.append(actions);
     }
+    const copy = node('button','quiet copy-message','Copy text');
+    copy.type = 'button';
+    copy.addEventListener('click',async()=>{
+      try {await navigator.clipboard.writeText(message.text);copy.textContent='Copied';}
+      catch (_) {copy.textContent='Copy unavailable';}
+      setTimeout(()=>{copy.textContent='Copy text';},1800);
+    });
+    content.append(copy);
+    if (query) {
+      const locate = node('button','quiet locate-message','View in chat');
+      locate.type = 'button';
+      locate.addEventListener('click',()=>{
+        if (!query || selected !== message.conversation) return;
+        alertPageEnd = message.id;
+        closeSearch();
+      });
+      content.append(locate);
+    }
     const history = parent ? null : earlierContext(message,openContexts,content);
     if (history) outer.className+=' has-history';
     outer.append(history || content);
+    if (message.direction === 'in' && selected.startsWith('channel:') && senderName.trim() && !/[\]\r\n]/.test(senderName)) {
+      const reply = node('button','reply-button','↩');
+      reply.type = 'button';
+      reply.title = 'Reply to '+senderName+' in '+conversationName(selected);
+      reply.setAttribute('aria-label',reply.title);
+      reply.addEventListener('click',()=>replyTo(message));
+      outer.append(reply);
+    }
     let branch = outer;
     if (parent || parents.has(message.id)) {
       branch = node('div','message-thread'); branch.append(outer);
@@ -636,7 +918,8 @@ function renderMessages() {
     const context = Array.from(panel.querySelectorAll('[data-context-key]')).find(el=>el.dataset.contextKey===focusedContext);
     context?.querySelector('.message-summary').focus({preventScroll:true});
   }
-  if (first || (wasBottom && !focusedContext)) panel.scrollTop = panel.scrollHeight;
+  if (first && alertPageEnd) panel.querySelector('details[data-message-id="'+alertPageEnd+'"]')?.scrollIntoView({block:'center'});
+  else if (first || (wasBottom && !focusedContext)) panel.scrollTop = panel.scrollHeight;
   else {
     const kept = Array.from(panel.querySelectorAll('details[data-message-id]')).find(el => el.dataset.messageId === anchorId);
     panel.scrollTop = oldTop;
@@ -647,15 +930,25 @@ function renderMessages() {
 function updateComposer() {
   const length = enc.encode($('message').value).length, max = state?.max_message_bytes || 140;
   $('byte-count').textContent = length+' / '+max+' bytes'; $('byte-count').classList.toggle('over-limit',length>max);
+  $('byte-meter').max = max;
+  $('byte-meter').value = Math.min(length,max);
+  $('byte-meter').className = length > max ? 'exceeded' : length >= max*.85 ? 'nearly-full' : '';
+  $('message').setAttribute('aria-invalid',String(length>max));
   const validDest = state?.channels.some(c => c.id === selected) || state?.contacts.some(c => 'dm:'+c.public_key === selected && c.type === 1);
+  $('send').title = !validDest ? 'Select a messaging radio or channel' : state.connection.phase !== 'connected' ? 'Connect your radio to send' : length>max ? 'Shorten the message by '+(length-max)+' bytes' : 'Send to '+conversationName(selected);
   $('send').disabled = busy || state?.connection.phase !== 'connected' || !validDest || !$('message').value.trim() || length>max;
   $('send').firstChild.textContent = busy ? 'Sending… ' : 'Send ';
 }
 async function poll(force=false) {
   if (polling) {pollAgain = pollAgain || force;return;} polling = true;
-  const conv = selected, requestedQuery = query, requestedView = view, requestedLimit = limit;
+  const conv = selected, requestedQuery = query, requestedView = view, requestedLimit = limit, requestedEnd = alertPageEnd;
   try {
-    const [next,history] = await Promise.all([api('/api/state'),requestedView === 'map' || conv.startsWith('node:') ? Promise.resolve({messages:[]}) : api('/api/messages?conversation='+encodeURIComponent(conv)+'&limit='+limit+'&q='+encodeURIComponent(query))]);
+    const before = requestedEnd ? '&before='+(requestedEnd+1) : '';
+    const [next,history] = await Promise.all([
+      api('/api/state'),
+      requestedView === 'map' || conv.startsWith('node:') ? Promise.resolve({messages:[]}) :
+        api('/api/messages?conversation='+encodeURIComponent(conv)+'&limit='+requestedLimit+'&q='+encodeURIComponent(requestedQuery)+before)
+    ]);
     state = next;
     try { if (localStorage.getItem(storageKey('oak-block-rules')) === null && state.default_block_rules?.length) {
       localStorage.setItem(storageKey('oak-block-rules'),JSON.stringify(state.default_block_rules));
@@ -663,22 +956,50 @@ async function poll(force=false) {
     }} catch (_) {}
     renderState();
     if (view === 'map') {try {await radioMap.refresh();} catch(err) {showError('Map unavailable. '+err.message);}}
-    if (view === 'messages' && requestedView === view && selected === conv && requestedQuery === query && requestedLimit === limit) {
+    if (view === 'messages' && requestedView === view && selected === conv &&
+        requestedQuery === query && requestedLimit === limit && requestedEnd === alertPageEnd) {
       rows = history.messages; renderMessages();
       markViewedConversationRead();
     }
+    try {await pollMessageNotifications();}
+    catch (_) {$('notifications-status').textContent = 'Checking new message notifications failed; retrying automatically.';}
   } catch (err) {
+    $('connection-banner').hidden = false;
+    $('composer').dataset.offline = 'true';
     $('connection-banner').className = 'banner';
     $('connection-banner').textContent = 'Local service unavailable. '+err.message;
+    $('clock-check').hidden = true;
+    $('clock-result').textContent = '';
     if (state) state.connection.phase = 'disconnected';
     $('connection-pill').className = 'connection-pill';
     $('connection-pill').lastElementChild.textContent = 'Connection status unavailable';
     renderRoofStatus(false); updateComposer();
   } finally {polling = false;if (pollAgain) {pollAgain=false;await poll(true);}}
 }
+// Follow the end across keyboard, composer and viewport resizes only when already there.
+if (typeof ResizeObserver !== 'undefined') {
+  const panel = $('messages');
+  let pinned = true;
+  panel.addEventListener('scroll',()=>{ if (!panel.hidden) pinned=nearLatest(); },{passive:true});
+  new ResizeObserver(()=>{
+    if (panel.hidden || !panel.clientHeight || alertPageEnd) return;
+    if (pinned) panel.scrollTop=panel.scrollHeight;
+    markViewedConversationRead();
+  }).observe(panel);
+}
 document.addEventListener('visibilitychange',markViewedConversationRead);
 window.addEventListener('focus',markViewedConversationRead);
 $('messages').addEventListener('scroll',markViewedConversationRead,{passive:true});
+$('latest').addEventListener('click',()=>{
+  $('messages').scrollTop = $('messages').scrollHeight;
+  markViewedConversationRead();
+  updateNotificationBadge();
+});
+$('alert-jump').addEventListener('click', () => {
+  alertPageEnd = alertPageEnd ? 0 : Number($('alert-jump').value);
+  renderKey = '';
+  return poll(true);
+});
 $('composer').addEventListener('submit', async event => {
   event.preventDefault(); if ($('send').disabled) return;
   const conv = selected, text = $('message').value;
@@ -694,6 +1015,7 @@ $('composer').addEventListener('submit', async event => {
     try {sessionStorage.setItem(storageKey('oak-draft-requests'),JSON.stringify(draftRequests));} catch (_) {}
     try {sessionStorage.setItem(storageKey('oak-drafts'),JSON.stringify(drafts));} catch (_) {}
     if (sent.status.startsWith('Send unconfirmed')) showError('Delivery is uncertain. Check the conversation before resending.');
+    if (selected === conv) alertPageEnd = 0;
     renderKey = ''; await poll(true);
   } catch (err) {showError(err.message);}
   finally {busy=false;updateComposer();}
@@ -701,7 +1023,66 @@ $('composer').addEventListener('submit', async event => {
 $('message').addEventListener('input',()=> {drafts[selected]=$('message').value;try{sessionStorage.setItem(storageKey('oak-drafts'),JSON.stringify(drafts));}catch(_){}updateComposer();});
 $('message').addEventListener('keydown',event=> {if(event.key==='Enter' && !event.shiftKey && !event.isComposing){event.preventDefault();$('composer').requestSubmit();}});
 $('connection-button').addEventListener('click',async()=> {try {await api('/api/radio',{action:state?.connection.desired ? 'disconnect' : 'connect'});await poll(true);}catch(err){showError(err.message);}});
+$('check-time').addEventListener('click',async()=>{
+  const button = $('check-time'), output = $('clock-result');
+  const key = state?.radio.public_key;
+  button.disabled = true;
+  output.textContent = 'Checking…';
+  try {
+    const reading = await api('/api/radio',{action:'clock'});
+    if (state?.radio.public_key !== key || state.connection.phase !== 'connected') return;
+    const seconds = Math.round(reading.radio_time-reading.reference_time);
+    if (!Number.isFinite(seconds)) throw new Error('Clock reading unavailable.');
+    const delta = Math.abs(seconds);
+    const gap = delta < 86400 ? age(delta) : Math.floor(delta/86400)+'d '+Math.floor(delta/3600%24)+'h';
+    output.textContent = delta <= 2 ? 'Within 2 seconds' : gap+(seconds>0 ? ' ahead' : ' behind');
+    output.title = 'Radio time '+new Date(reading.radio_time*1000).toLocaleString()+
+      ' · Checked '+new Date(reading.reference_time*1000).toLocaleString();
+  } catch (error) {output.textContent = error.message;output.title='';}
+  finally {button.disabled=false;}
+});
 $('refresh').addEventListener('click',async()=> {try{await api('/api/radio',{action:'refresh'});await poll(true);}catch(err){showError(err.message);}});
+$('filter-radios').addEventListener('input',()=>{if (state) renderNav();});
+function openSearch() {
+  $('directory-toggle').setAttribute('aria-expanded','false');
+  if (view === 'map' || selected.startsWith('node:')) choose(lastConversation);
+  $('find-bar').hidden = false;
+  $('find-messages').setAttribute('aria-expanded','true');
+  $('search').focus();
+  $('search').select();
+}
+function closeSearch() {
+  clearTimeout(searchTimer);
+  $('find-bar').hidden = true;
+  $('find-messages').setAttribute('aria-expanded','false');
+  $('search').value = '';
+  $('find-messages').focus();
+  if (!query) return;
+  query = ''; limit = 100; renderKey = ''; $('search-banner').hidden = true;
+  poll(true);
+}
+$('find-messages').addEventListener('click',()=> $('find-bar').hidden ? openSearch() : closeSearch());
+$('close-find').addEventListener('click',closeSearch);
+document.addEventListener('keydown',event=>{
+  if (event.isComposing || event.defaultPrevented) return;
+  if (event.key === 'Escape' && $('radio-panel').classList.contains('open')) $('details-close').click();
+  else if (event.key === 'Escape' && !$('find-bar').hidden) closeSearch();
+  else if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+    event.preventDefault();openSearch();
+  }
+});
+function largeText(on) {
+  const bottom = nearLatest();
+  $('messages').className = on ? 'messages large-text' : 'messages';
+  $('text-size').setAttribute('aria-pressed',String(on));
+  if (bottom) $('messages').scrollTop=$('messages').scrollHeight;
+}
+try {largeText(localStorage.getItem(storageKey('oak-large-text')) === 'true');} catch (_) {}
+$('text-size').addEventListener('click',()=>{
+  const on = $('text-size').getAttribute('aria-pressed') !== 'true';
+  largeText(on);
+  try {localStorage.setItem(storageKey('oak-large-text'),String(on));} catch (_) {}
+});
 $('search').addEventListener('focus',()=> {
   if (view === 'map' || selected.startsWith('node:')) {
     const directoryOpen=$('directory-toggle').getAttribute('aria-expanded') === 'true';
@@ -714,7 +1095,17 @@ $('search').addEventListener('keydown',event=> {
     event.preventDefault();$('directory-toggle').setAttribute('aria-expanded','false');$('directory-toggle').focus();
   }
 });
-$('search').addEventListener('input',()=> {clearTimeout(searchTimer);searchTimer=setTimeout(()=> {query=$('search').value.trim();$('search-banner').hidden=!query;$('search-banner').textContent='Searching this conversation for “'+query+'”';renderKey='';poll(true);},250);});
+$('search').addEventListener('input',()=> {
+  clearTimeout(searchTimer);
+  searchTimer=setTimeout(()=> {
+    alertPageEnd = 0; $('alert-jump').hidden = true;
+    limit = 100;
+    query = $('search').value.trim();
+    $('search-banner').hidden = !query;
+    $('search-banner').textContent = 'Searching…';
+    renderKey = ''; poll(true);
+  },250);
+});
 $('details-toggle').addEventListener('click',()=> {const open=$('radio-panel').classList.toggle('open');$('details-toggle').setAttribute('aria-expanded',String(open));});
 $('details-close').addEventListener('click',()=> {$('radio-panel').classList.remove('open');$('details-toggle').setAttribute('aria-expanded','false');$('details-toggle').focus();});
 $('directory-toggle').addEventListener('click',()=> {
@@ -769,5 +1160,10 @@ $('block-form').addEventListener('submit',event=>{
   event.preventDefault();setBlockRule($('block-name').value,$('block-mode').value);$('block-name').value='';
 });
 blockRules=readBlockRules();renderBlockList();
+renderNotificationSettings();
+$('notifications-toggle').addEventListener('click',toggleSystemNotifications);
+document.addEventListener('visibilitychange',updateNotificationBadge);
+window.addEventListener('focus',updateNotificationBadge);
+$('messages').addEventListener('scroll',updateNotificationBadge,{passive:true});
 restoreSelection();
 $('message').value = drafts[selected] || ''; updateComposer(); poll(); setInterval(()=>{refreshMessageAges();poll();},2000);

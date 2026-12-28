@@ -5,47 +5,56 @@
   <meta name="description" content="MeshCore messages and maps through your server, Bluetooth or USB.">
   <meta name="referrer" content="no-referrer">
   <meta name="oak-session" content="">
-  <title>Oak Mesh</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css?v=cdb2e27aded9">
-  <link rel="stylesheet" href="sidebar.css?v=9636aaaf8920"><link rel="stylesheet" href="vendor/leaflet.css?v=337bfca5cabd"><link rel="stylesheet" href="map.css?v=9960875e10f9">
-  <script src="vendor/leaflet.js" defer></script><script src="map.js" defer></script>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src https: http://127.0.0.1:* http://localhost:* http://[::1]:*; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><link rel="stylesheet" href="hosted.css?v=ab1c1d6507e3"><link rel="stylesheet" href="dark.css?v=783869d62722"><script type="module" src="connect-launch.mjs"></script></head>
+  <title>Oak Mesh</title><link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css?v=9c07b7a6501e">
+  <link rel="stylesheet" href="sidebar.css?v=73c1cf659a4f"><link rel="stylesheet" href="vendor/leaflet.css?v=337bfca5cabd"><link rel="stylesheet" href="map.css?v=9960875e10f9">
+  <script src="vendor/leaflet.js?v=db49d009c841" defer></script><script src="map.js?v=919c8f037fcb" defer></script>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src https: http://127.0.0.1:* http://localhost:* http://[::1]:*; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"><link rel="stylesheet" href="hosted.css?v=1a9d4ab0d4b6"><link rel="stylesheet" href="dark.css?v=5cd8d35910b6"><script type="module" src="connect-launch.mjs?v=1fbe21e88f97"></script></head>
 <body>
 <section id="connection-setup" aria-label="Choose a connection">
-<a href="../">meshcast.ca</a><h1>Oak Mesh</h1><p>Choose how to connect.</p>
-<div class="connection-card"><h2>Portable radio</h2><div class="device-choices"><button id="choose-bluetooth" type="button" disabled>Bluetooth</button><button id="choose-usb" type="button" disabled>USB Serial</button></div>
-<p id="bluetooth-note">Choose a companion radio nearby. Disconnect other apps from it first.</p><p id="usb-note">USB needs companion USB firmware and a supported browser.</p><p>History stays in this browser, separately for each radio. Keep the page open to receive messages.</p></div>
-<div class="connection-card"><h2>Server</h2><form id="server-form"><label for="server-url">Server address</label><input id="server-url" type="url" value="http://127.0.0.1:8765" required autocomplete="off" spellcheck="false"><label for="server-key">Website access key</label><input id="server-key" type="password" required autocomplete="off"><button id="server-connect" type="submit" disabled>Connect to server</button></form>
-<p>In your local Oak Mesh app, open Details → Use from meshcast.ca → Create access key.</p><p>127.0.0.1 means this device. A server on another device needs a reachable HTTPS address. Your key is kept for this browser tab; Change connection clears it.</p></div>
-<p id="setup-status" role="status">Loading connection options…</p><p>Messages, block lists and radio locations are not uploaded to Meshcast. Connecting does not advertise your location or change radio settings.</p>
+<header class="launch-header"><a href="../">meshcast<span>.ca</span></a><a href="../heard.html#chat">Read public chat <span aria-hidden="true">↗</span></a></header>
+<div class="launch-intro"><img src="favicon.svg" alt="" width="56" height="56"><div><h1>Oak Mesh</h1><p>Connect a radio or use your home server.</p></div></div>
+<div class="connection-options">
+<section class="connection-card"><h2>Companion radio</h2>
+<div class="device-choices">
+<button id="choose-bluetooth" type="button" aria-describedby="bluetooth-note" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 6 13 11-6 5V2l6 5L5 18"/></svg>Bluetooth<span aria-hidden="true">→</span></button>
+<p id="bluetooth-note">Disconnect other apps first, then select your T1000-E or other MeshCore companion.</p>
+<button id="choose-usb" type="button" aria-describedby="usb-note" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V3m-3 3 3-3 3 3M6 10v4l6 3m6-9v4l-6 3"/><circle cx="6" cy="9" r="1"/><path d="M17 7h2v2h-2z"/><circle cx="12" cy="20" r="1"/></svg>USB Serial<span aria-hidden="true">→</span></button>
+<p id="usb-note">Use a data cable and USB companion firmware.</p>
+</div><p class="device-history">History stays in this browser. Keep the tab open to receive messages.</p></section>
+<section class="connection-card"><h2>Oak Mesh server</h2>
+<form id="server-form"><label for="server-url">Server address</label><input id="server-url" type="url" value="http://127.0.0.1:8765" required autocomplete="off" spellcheck="false"><label for="server-key">Website access key</label><input id="server-key" type="password" required autocomplete="off" placeholder="Paste access key"><button id="server-connect" type="submit" disabled>Connect to server <span aria-hidden="true">→</span></button></form>
+<details><summary>Where do I find my key?</summary><p>In the local Oak Mesh app, open Details, then Use from meshcast.ca and Create access key.</p><p>Use 127.0.0.1 on this computer or a reachable HTTPS address on another device. Change connection clears the key from this tab.</p></details></section>
+</div>
+<p id="setup-status" role="status">Loading connection options…</p>
+<p class="launch-privacy">Meshcast does not collect your chats or radio locations. Connecting leaves your radio settings unchanged.</p>
 </section>
 <div class="workspace" hidden>
 <aside class="sidebar" aria-label="Conversations">
-  <h1 class="sr-only">Oak Mesh messages</h1>
-  <button id="change-connection" type="button" class="quiet">Change connection</button><nav class="view-switch" aria-label="Workspace view"><button id="view-messages" type="button" aria-pressed="true">Messages</button><button id="view-map" type="button" aria-pressed="false">Map</button><button id="details-toggle" type="button" class="quiet mobile-details" aria-controls="radio-panel" aria-expanded="false">Details</button></nav>
+  <h1 class="app-brand"><img src="favicon.svg" width="36" height="36" alt="">Oak Mesh</h1>
+  <nav class="view-switch" aria-label="Workspace view"><button id="view-messages" type="button" aria-pressed="true">Messages</button><button id="view-map" type="button" aria-pressed="false">Map</button><button id="details-toggle" type="button" class="quiet mobile-details" aria-controls="radio-panel" aria-expanded="false">Details</button></nav>
   <button id="directory-toggle" type="button" aria-controls="conversation-directory" aria-expanded="false"><span id="directory-name">Channel</span><span aria-hidden="true">⌄</span></button>
   <div id="conversation-directory">
-  <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search messages" aria-label="Search saved messages"></label>
-  <details class="block-settings"><summary>Block list <span id="block-count">0</span></summary>
-    <p>Channel messages · this browser</p>
-    <div id="block-list"></div>
-    <form id="block-form">
-      <input id="block-name" aria-label="Sender name to block" placeholder="Sender name" required maxlength="100" autocomplete="off">
-      <select id="block-mode" aria-label="Messages to hide"><option value="acks">Auto acknowledgements only</option><option value="all">All messages</option></select>
-      <button class="quiet" type="submit">Add</button>
-    </form>
-  </details>
-  <div class="section-label">CHANNELS</div><nav id="channels" aria-label="Channels"></nav>
+  <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="filter-radios" type="search" placeholder="Find a radio" aria-label="Filter radios by name or key"></label>
+  <div class="section-label">Channels</div><nav id="channels" aria-label="Channels"></nav>
   <details class="add-channel"><summary>Add channel</summary><form id="channel-form">
     <label for="channel-name">Public hashtag channel</label>
     <input id="channel-name" name="name" placeholder="#test" required maxlength="31" pattern="#[a-z0-9][a-z0-9_\-]{0,29}" autocomplete="off" autocapitalize="none" spellcheck="false">
     <button id="channel-add" class="quiet" type="submit">Add</button>
     <p id="channel-status" role="status"></p>
   </form></details>
-  <div class="section-label section-split"><span>OUR RADIOS</span><span id="owned-count">0</span></div><nav id="owned-nodes" aria-label="Our radios"></nav>
-  <div class="section-label section-split"><span>HEARD</span><span id="contact-count">0</span></div><nav id="contacts" aria-label="Radios and senders heard over LoRa"></nav>
+  <div class="section-label section-split"><span>Our radios</span><span id="owned-count">0</span></div><nav id="owned-nodes" aria-label="Our radios"></nav>
+  <div class="section-label section-split"><span>Heard</span><span id="contact-count">0</span></div><nav id="contacts" aria-label="Radios and senders heard over LoRa"></nav>
   </div>
 </aside>
 <main class="chat">
+  <header class="chat-header">
+    <div class="channel-avatar" id="conversation-icon" aria-hidden="true">#</div>
+    <div class="chat-title"><h2 id="conversation-name">Channel</h2><p id="conversation-description">Select a conversation</p></div>
+    <button id="find-messages" type="button" class="quiet" title="Search this conversation (Ctrl+K)" aria-label="Search messages" aria-expanded="false" aria-controls="find-bar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+    <button id="text-size" type="button" class="quiet" aria-pressed="false" title="Large message text" aria-label="Large message text">Aa</button>
+    <button id="export" type="button" class="quiet" title="Export conversation" aria-label="Export conversation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></button>
+  </header>
+  <div id="find-bar" hidden><input id="search" type="search" placeholder="Search messages" aria-label="Search saved messages"><span id="search-banner" role="status" hidden></span><button class="quiet" id="close-find" type="button" aria-label="Close search" title="Close search (Esc)">×</button></div>
   <section id="node-details" class="node-details" aria-label="Selected radio observation" hidden></section>
   <section id="map-view" aria-label="Map of local radio observations" hidden>
     <div id="node-map" role="region" aria-label="Radio map. Use arrow keys to pan and plus or minus to zoom." tabindex="0"></div>
@@ -63,11 +72,14 @@
     <p id="map-attribution" class="map-attribution"></p>
     </div></details>
   </section>
-  <div id="search-banner" class="search-banner" hidden></div>
+  <button id="alert-jump" type="button" class="older" hidden>View earlier alert</button>
   <div id="reply-guide" class="reply-guide" hidden title="Dashed connectors suggest replies from @mentions and nearby messages. The radio does not supply confirmed reply links.">↳ Likely replies</div>
+  <div class="history">
   <div id="messages" class="messages" role="log" aria-label="Conversation messages" aria-live="polite"></div>
+  <button id="latest" type="button" hidden>Latest ↓</button>
+  </div>
   <div id="error" class="error" role="alert" hidden></div>
-  <form id="composer" class="composer"><div class="compose-box"><label class="sr-only" for="message">Message</label><textarea id="message" rows="2" placeholder="Message Channel…" title="Enter to send · Shift + Enter for a new line" maxlength="560"></textarea><div class="compose-actions"><span id="byte-count">0 / 140 bytes</span><button id="send" type="submit" class="primary" disabled>Send <span aria-hidden="true">↑</span></button></div></div><div class="compose-foot"><span id="audience">Private · Channel key holders only</span></div></form>
+  <form id="composer" class="composer"><div class="compose-box"><label class="sr-only" for="message">Message</label><textarea id="message" rows="1" aria-describedby="audience byte-count" placeholder="Message Channel…" title="Enter to send · Shift + Enter for a new line" maxlength="560"></textarea><div class="compose-actions"><button id="send" type="submit" class="primary" disabled>Send <span aria-hidden="true">↑</span></button></div></div><div class="compose-foot"><span id="audience">Select a conversation</span><span class="budget"><progress id="byte-meter" aria-label="Message size" value="0" max="140"></progress><span id="byte-count">0 / 140 bytes</span></span></div></form>
 </main>
 <aside id="map-node-panel" class="map-node-panel" aria-label="Selected map radio details">
  <button id="map-node-toggle" type="button" aria-controls="map-node-content" aria-expanded="false">Radio details</button>
@@ -75,21 +87,36 @@
 </aside>
 <aside id="radio-panel" class="radio-panel" aria-label="Radio details">
   <button id="details-close" type="button" class="quiet mobile-details">Close details</button>
-  <header class="chat-header"><div class="channel-avatar" id="conversation-icon">⌂</div><div class="chat-title"><h2 id="conversation-name">Channel</h2><p id="conversation-description">Select a conversation</p></div><button id="export" class="quiet" title="Export this conversation">Export ↓</button></header>
+  <div class="radio-heading">Radio</div>
   <div id="connection-banner" class="banner" role="status">Opening your local workspace…</div>
-  <details id="roof-status" class="roof-status"><summary><strong id="roof-status-title">Repeater · Checking…</strong></summary><span id="roof-status-note">Waiting for local radio observations.</span></details>
-
- <div class="section-label">YOUR CONNECTION</div>
  <h2 id="radio-name">Radio</h2><p class="radio-subtitle">Companion radio</p>
  <div id="connection-pill" class="connection-pill"><span class="dot"></span><span>Not connected</span></div>
- <button id="connection-button" class="connect-button">Connect radio</button>
- <details class="radio-diagnostics"><summary>Radio details</summary>
+ <button id="connection-button" class="connect-button">Connect radio</button><button id="change-connection" type="button" class="quiet">Change connection</button>
  <div class="panel-divider"></div><div class="section-split"><h3>Radio health</h3><button id="refresh" class="text-button">Refresh</button></div>
- <dl class="metrics"><div><dt>Battery voltage</dt><dd id="battery">—</dd></div><div><dt>Uptime</dt><dd id="uptime">—</dd></div><div><dt>Packets received</dt><dd id="rx">—</dd></div><div><dt>Packets sent</dt><dd id="tx">—</dd></div><div><dt>Last signal SNR</dt><dd id="snr">—</dd></div></dl>
+ <dl class="metrics"><div><dt>Battery voltage</dt><dd id="battery">—</dd></div><div><dt>Uptime</dt><dd id="uptime">—</dd></div></dl>
+ <div id="clock-check" hidden><button id="check-time" type="button" class="quiet" title="Compare the radio clock with this device or your server">Check clock</button><span id="clock-result" role="status"></span></div>
+ <details class="radio-diagnostics"><summary>Radio details</summary>
+ <dl class="metrics"><div><dt>Packets received</dt><dd id="rx">—</dd></div><div><dt>Packets sent</dt><dd id="tx">—</dd></div><div><dt>Last signal SNR</dt><dd id="snr">—</dd></div></dl>
  <p class="muted" id="stats-age">Waiting for the radio</p>
  <div class="panel-divider"></div><h3>On the air</h3><div class="frequency" id="frequency">—</div><p id="profile" class="muted">Read from your radio</p><div class="firmware"><span>Firmware</span><span id="firmware">—</span></div>
- <div class="info-note"><strong>Using the phone app?</strong><p>Disconnect here first. This view shows only what this radio heard.</p></div>
+ <p class="muted">Disconnect here before connecting with your phone.</p>
  </details>
+  <details class="notification-settings"><summary>Notifications</summary>
+    <p>Notify me about direct messages and channel replies that start with an @mention of one of our radios.</p>
+    <button id="notifications-toggle" type="button" class="quiet" aria-pressed="false">Enable system notifications</button>
+    <p id="notifications-status" role="status"></p>
+  </details>
+  <details id="roof-status" class="roof-status"><summary><strong id="roof-status-title">Repeater · Checking…</strong></summary><span id="roof-status-note">Waiting for local radio observations.</span></details>
+
+  <details class="block-settings"><summary>Block list <span id="block-count">0</span></summary>
+    <p>Channel messages · this browser</p>
+    <div id="block-list"></div>
+    <form id="block-form">
+      <input id="block-name" aria-label="Sender name to block" placeholder="Sender name" required maxlength="100" autocomplete="off">
+      <select id="block-mode" aria-label="Messages to hide"><option value="acks">Auto acknowledgements only</option><option value="all">All messages</option></select>
+      <button class="quiet" type="submit">Add</button>
+    </form>
+  </details>
 </aside>
 </div>
 <noscript>This messaging app needs JavaScript enabled.</noscript>

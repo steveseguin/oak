@@ -2,6 +2,16 @@
 const $ = id => document.getElementById(id);
 const make = (tag,cls,text) => {const el=document.createElement(tag);el.className=cls || '';if(text!==undefined)el.textContent=text;return el;};
 let lookupRun=0, proposed=null;
+function copyControl(label,value) {
+  const button=make('button','secondary',label);
+  button.type='button';
+  button.addEventListener('click',async()=>{
+    try {await navigator.clipboard.writeText(value);button.textContent='Copied';}
+    catch (_) {button.textContent='Copy unavailable';}
+    setTimeout(()=>{button.textContent=label;},2000);
+  });
+  return button;
+}
 function card(profile) {
   const box=make('article','profile'), details=make('div');
   if (profile.avatar_url) {
@@ -28,12 +38,32 @@ async function lookup() {
     const key=MeshcastProfiles.key($('lookup-key').value);$('lookup-status').textContent='Looking up this public key…';
     const profile=await fetchProfile(key);if(run!==lookupRun)return;
     history.replaceState(null,'','#'+key);
-    if(!profile) {$('lookup-status').textContent='No published profile for this key yet. You can create a submission below.';return;}
-    $('lookup-result').append(card(profile));$('lookup-status').textContent='Profile found. The directory is opt-in, not a list of every radio.';
+    if(!profile) {
+      $('lookup-status').textContent='No published profile for this key.';
+      if (!$('profile-key').value) {
+        const create=make('a','text-link','Use this key in a submission');
+        create.href='#create';
+        create.addEventListener('click',()=>{
+          if (!$('profile-key').value) {
+            $('profile-key').value=key;
+            $('profile-key').dispatchEvent(new Event('input',{bubbles:true}));
+          }
+        });
+        $('lookup-result').append(create);
+      }
+      return;
+    }
+    const actions=make('div','actions');
+    actions.append(copyControl('Copy public key',key),copyControl('Copy profile link',location.href));
+    $('lookup-result').append(card(profile),actions);
+    $('lookup-status').textContent='Profile found in the opt-in directory.';
   } catch(error) {if(run===lookupRun)$('lookup-status').textContent=error.message;}
 }
 $('lookup-form').addEventListener('submit',event=>{event.preventDefault();lookup();});
-$('lookup-key').addEventListener('input',()=>{lookupRun++;$('lookup-result').replaceChildren();$('lookup-status').textContent='';});
+$('lookup-key').addEventListener('input',()=>{
+  lookupRun++;$('lookup-result').replaceChildren();$('lookup-status').textContent='';
+  if (/^#[a-f0-9]{64}$/i.test(location.hash)) history.replaceState(null,'',location.pathname+location.search);
+});
 $('profile-form').addEventListener('input',()=>{proposed=null;$('profile-preview').hidden=true;$('profile-status').textContent='';});
 $('profile-form').addEventListener('submit',event=>{
   event.preventDefault();proposed=null;$('profile-preview').hidden=true;

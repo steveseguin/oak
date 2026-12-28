@@ -43,6 +43,7 @@
     const nodes = data.nodes.filter(n => n.name.toLocaleLowerCase().includes(query));
     $('node-count').textContent = nodes.length + (query ? ' matching nodes' : ' nodes');
     $('all-nodes').disabled = !nodes.length || !map;
+    $('all-nodes').textContent = query ? 'Fit matches' : 'All nodes';
     $('map-status').textContent = !nodes.length ? (query ? 'No matching nodes.' : 'No recently advertised locations.') : '';
     $('map-status').hidden = !!nodes.length;
     $('node-list').replaceChildren(...nodes.map(node => {
@@ -68,24 +69,79 @@
     }));
     frameInitialMap();
   }
+  function updateSenders() {
+    const select = $('chat-sender'), selected = select.value;
+    const names = new Set(data.messages.map(m => m.name).filter(Boolean));
+    if (selected) names.add(selected);
+    select.replaceChildren(new Option('All senders',''), ...Array.from(names).sort((a,b)=>a.localeCompare(b)).map(name => new Option(name,name)));
+    select.value = selected;
+  }
+  function highlight(el, text, query) {
+    if (!query) { el.textContent=text; return; }
+    const pattern = new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'giu');
+    let start = 0;
+    for (const match of text.matchAll(pattern)) {
+      el.append(text.slice(start,match.index),element('mark',match[0]));
+      start = match.index+match[0].length;
+    }
+    el.append(text.slice(start));
+  }
   function renderMessages() {
     if (!data) return;
-    $('messages').replaceChildren(...data.messages.map(message => {
+    const query = $('chat-search').value.trim().toLowerCase();
+    const sender = $('chat-sender').value;
+    const list = data.messages.filter(m => (!sender || m.name === sender)
+      && (!query || m.name.toLowerCase().includes(query) || m.text.toLowerCase().includes(query)));
+    const order = $('chat-order').value === 'old' ? 1 : -1;
+    list.sort((a,b)=>order*(a.received_at-b.received_at));
+    $('clear-filter').hidden = !query && !sender;
+    $('chat-count').textContent = list.length + (query || sender ? ' of '+data.messages.length : '') +
+      (data.messages.length===1 ? ' message' : ' messages');
+    $('messages').replaceChildren(...list.map(message => {
       const card = element('article', undefined, 'public-message');
       card.style.setProperty('--message-light', core.color(message.name));
       card.style.setProperty('--message-dark', core.color(message.name, true));
       const header = element('div', undefined, 'message-heading');
-      const time = element('time', core.age(message.received_at));
-      time.dateTime = new Date(message.received_at * 1000).toISOString();
-      time.dataset.stamp = message.received_at;
-      time.title = 'Retrieved locally: ' + new Date(message.received_at * 1000).toLocaleString();
-      time.setAttribute('aria-label', 'Retrieved ' + (time.textContent === 'now' ? 'just now' : time.textContent + ' ago'));
-      header.append(element('strong', message.name), time);
-      card.append(header, element('p', message.text));
+      const date = new Date(message.received_at*1000);
+      const at = element('time',date.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}));
+      at.dateTime = date.toISOString();
+      at.title = 'Retrieved '+date.toLocaleString();
+      const age = element('time',core.age(message.received_at));
+      age.dataset.stamp = message.received_at;
+      age.dateTime = at.dateTime;
+      age.title = at.title;
+      const by = element('button',undefined,'sender-filter');
+      by.type='button';
+      highlight(by,message.name || 'Unknown',query);
+      by.disabled=!message.name;
+      by.title = sender ? 'Show all senders' : 'Show messages from '+message.name;
+      by.setAttribute('aria-pressed',String(!!sender));
+      by.addEventListener('click',()=>{
+        $('chat-sender').value=sender ? '' : message.name;
+        changeFilter();
+        $('chat-sender').focus({preventScroll:true});
+      });
+      const body = element('p');
+      highlight(body,message.text,query);
+      header.append(by,at,age);
+      card.append(header,body);
       return card;
     }));
-    if (!data.messages.length) $('messages').append(element('p', 'No public messages in this snapshot.', 'note'));
+    if (!list.length) $('messages').append(element('p', data.messages.length ? 'No messages match these filters.' : 'No public messages in this snapshot.', 'note'));
   }
+  function changeFilter() {
+    renderMessages();
+    const controls = document.querySelector('.feed-controls');
+    if ($('chat-panel').getBoundingClientRect().top < 0) controls.parentElement.scrollIntoView({block:'start'});
+  }
+  $('chat-search').addEventListener('input',changeFilter);
+  $('chat-sender').addEventListener('change',changeFilter);
+  $('chat-order').addEventListener('change',changeFilter);
+  $('clear-filter').addEventListener('click',()=>{
+    $('chat-search').value=''; $('chat-sender').value=''; changeFilter(); $('chat-search').focus();
+  });
+  $('back-to-chat').addEventListener('click',()=>{$('chat-tab').focus();window.scrollTo(0,0);});
+  window.addEventListener('scroll',()=>{$('back-to-chat').hidden=window.scrollY<500;},{passive:true});
   function renderActivity() {
     const bins = core.activityBins(data?.activity, activityPeriod);
     const total = bins.reduce((sum,b) => sum + b.count, 0);
@@ -151,20 +207,26 @@
   async function refresh() {
     if (loading || document.hidden) return;
     loading = true;
+    $('reload-feed').disabled = true;
     try {
       const response = await fetch('data/heard.json', {cache: 'no-cache'});
       if (!response.ok) throw Error('Snapshot unavailable');
       const next = core.validate(await response.json());
       const signature = JSON.stringify(next);
+      const messagesChanged = JSON.stringify(data?.messages)!==JSON.stringify(next.messages);
       data = next;
       failed = false;
-      if (signature !== rendered) { renderNodes(); renderMessages(); renderInsights(); rendered = signature; }
+      if (signature !== rendered) {
+        renderNodes();
+        if (messagesChanged) {updateSenders();renderMessages();}
+        renderInsights(); rendered = signature;
+      }
       freshness();
     } catch (_) {
       failed = true;
       $('freshness').textContent = data ? 'Update unavailable · showing saved snapshot' : 'Snapshot temporarily unavailable';
       if (!data) $('messages').replaceChildren(element('p', 'Public messages could not load. Please try again later.', 'note'));
-    } finally { loading = false; }
+    } finally { loading = false; $('reload-feed').disabled=false; }
   }
   function show(mode) {
     for (const name of ['map', 'chat']) {
@@ -174,7 +236,7 @@
       $(name + '-panel').hidden = !active;
     }
     if (mode === 'map') { ensureMap(); if (map) map.invalidateSize({animate: false}); renderNodes(); }
-    try { sessionStorage.setItem('meshcast-view', mode); } catch (_) {}
+    try { history.replaceState(null,'','#'+mode); sessionStorage.setItem('meshcast-view', mode); } catch (_) {}
   }
   for (const name of ['map', 'chat']) {
     $(name + '-tab').addEventListener('click', () => show(name));
@@ -185,7 +247,15 @@
       show(mode); $(mode + '-tab').focus();
     });
   }
+  $('reload-feed').addEventListener('click',refresh);
   $('node-search').addEventListener('input', renderNodes);
+  $('node-search').addEventListener('keydown',event=>{
+    if (event.key==='Enter' && !event.isComposing && !event.repeat) {
+      const nodes=$('node-list').querySelectorAll('button');
+      if (nodes.length===1) nodes[0].click();
+      else if (nodes.length>1) $('all-nodes').click();
+    }
+  });
   document.querySelectorAll('[data-period]').forEach(button => button.addEventListener('click', () => {
     activityPeriod = button.dataset.period;
     document.querySelectorAll('[data-period]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
@@ -199,7 +269,11 @@
   });
   let initial = 'map';
   try { if (sessionStorage.getItem('meshcast-view') === 'chat') initial = 'chat'; } catch (_) {}
-  show(initial);
+  function tabFromHash() {
+    return location.hash==='#chat' ? 'chat' : location.hash==='#map' ? 'map' : null;
+  }
+  show(tabFromHash() || initial);
+  window.addEventListener('hashchange',()=>{if (tabFromHash()) show(tabFromHash());});
   refresh();
   setInterval(refresh, 60000);
   setInterval(freshness, 30000);

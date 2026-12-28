@@ -1,5 +1,24 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Radio tools &middot; Meshcast</title><meta name="description" content="Use MeshCore in your browser or open an existing local Oak Mesh collector."><link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="assets/site.css?v=20260917-theme"><meta name="referrer" content="no-referrer"><link id="site-dark-theme" rel="stylesheet" href="assets/dark.css?v=20260917-chat" media="(prefers-color-scheme: dark)"><script src="assets/theme.js?v=20260917-theme"></script></head><body><header class="topbar"><a class="brand" href="./">meshcast<span>.ca</span></a><nav aria-label="Main"><a href="heard.html">Heard on mesh</a><a href="index.html#roof">Oak Roof</a><a href="profiles.html">Node profiles</a><a href="connect.html">LoRa Connect</a><a href="radio.html" aria-current="page">Radio tools</a></nav><select class="site-theme" aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></header><main>
-<section class="page-title"><h1>Radio tools</h1></section><div class="grid">
-<article class="card"><h2>MeshCore web client</h2><p>Connect a MeshCore companion radio using Bluetooth or USB Serial.</p><a class="button" href="https://app.meshcore.nz/" target="_blank" rel="noopener noreferrer">Open MeshCore web client</a><p class="note">Requires a compatible browser and companion radio.</p></article>
-<article class="card"><h2>Oak Mesh</h2><p>Your messages and map, through a server, Bluetooth or USB Serial.</p><a class="button" href="app/">Open Oak Mesh</a><p class="note">Radio history and private settings stay with your device or server.</p></article></div>
-</main><footer><p>Meshcast &middot; MeshCore in the GTA</p><a href="https://github.com/steveseguin/oak">Source &amp; contributions</a><a href="profiles.html#developers">Profile data for apps</a></footer></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Radio tools &middot; Meshcast</title><meta name="description" content="Use MeshCore in your browser or open an existing local Oak Mesh collector."><link rel="icon" href="assets/icon.svg"><link rel="stylesheet" href="assets/site.css?v=20261227"><meta name="referrer" content="no-referrer"><link id="site-dark-theme" rel="stylesheet" href="assets/dark.css?v=20260917-chat" media="(prefers-color-scheme: dark)"><script src="assets/theme.js?v=20260917-theme"></script></head><body><header class="topbar"><a class="brand" href="./">meshcast<span>.ca</span></a><nav aria-label="Main"><a href="heard.html">Heard on mesh</a><a href="index.html#roof">Oak Roof</a><a href="profiles.html">Node profiles</a><a href="connect.html">LoRa Connect</a><a href="radio.html" aria-current="page">Radio tools</a></nav><select class="site-theme" aria-label="Color theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></header><main>
+<section class="page-title"><h1>Radio tools</h1></section>
+<section class="tool-options" aria-label="Radio clients">
+  <article>
+    <h2>Oak Mesh</h2>
+    <p>Chat and view the map through your companion radio or Oak Mesh server. History stays in your browser or on your server.</p>
+    <a class="button" href="app/">Open Oak Mesh</a>
+  </article>
+  <article>
+    <h2>MeshCore web client</h2>
+    <p>Connect directly to your companion radio using Bluetooth or USB Serial.</p>
+    <a class="button secondary" href="https://app.meshcore.nz/" target="_blank" rel="noopener noreferrer">Open MeshCore <span aria-hidden="true">↗</span></a>
+  </article>
+</section>
+<p class="note" id="support">Use a compatible browser and companion radio.</p>
+<p>Without a radio, you can <a href="heard.html#chat">read public chat</a> or <a href="heard.html#map">see the map</a>.</p>
+<section class="section byte-tool">
+  <div class="part-head"><h2><label for="draft">Message size</label></h2><select id="budget" aria-label="Message byte limit"><option value="140">140 bytes</option><option value="120">120 bytes</option><option value="100">100 bytes</option></select></div>
+  <textarea id="draft" rows="3" placeholder="Type or paste a message" autocomplete="off" spellcheck="false" aria-describedby="draft-note"></textarea>
+  <progress id="used" value="0" max="140" aria-label="Bytes used"></progress>
+  <div class="part-head"><output id="remaining" for="draft budget"></output><button id="copy-draft" disabled type="button" class="secondary">Copy message</button></div>
+  <p id="draft-note" class="note">Counts UTF-8 bytes, including emoji and line breaks. Nothing is sent or saved by this tool.</p>
+</section>
+</main><footer><p>Meshcast &middot; MeshCore in the GTA</p><a href="https://github.com/steveseguin/oak">Source &amp; contributions</a><a href="profiles.html#developers">Profile data for apps</a></footer><script src="assets/radio.js"></script></body></html>

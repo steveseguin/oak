@@ -17,7 +17,12 @@ class BleTransport extends Connection {
         const v=event.target.value;this.onFrameReceived(new Uint8Array(v.buffer,v.byteOffset,v.byteLength));
       });
       await this.tx.startNotifications();
-    } catch(error){await this.close();throw error;}
+    } catch(error){
+      await this.close();
+      if(error.name==='NotFoundError')throw new Error('Bluetooth service missing. Choose a radio running MeshCore Bluetooth companion firmware.');
+      if(error.name==='NetworkError')throw new Error('Bluetooth could not connect. Keep the radio nearby and disconnect it from other apps, then try again.');
+      throw error;
+    }
     return this;
   }
   async sendToRadioFrame(frame){await this.rx.writeValue(frame);}
@@ -129,7 +134,7 @@ export class BrowserRadio {
   }
   state(){
     const conversations=new Map();for(const row of this.rows){if(row.status==='Awaiting acknowledgement'&&row.ack_deadline<now())row.status='No acknowledgement received';const c=conversations.get(row.conversation)||{conversation:row.conversation,count:0,latest_id:0,last_activity:0};c.count++;c.latest_id=Math.max(c.latest_id,row.id);c.last_activity=Math.max(c.last_activity,row.received_at);conversations.set(row.conversation,c);}
-    return {connection:{phase:this.phase,desired:this.phase==='connected',error:this.error||'',transport:this.mode==='bluetooth'?'Bluetooth':'USB'},radio:this.info,stats:this.stats,updated_at:this.updated,channels:this.channels,contacts:this.contacts,nodes:this.nodes(),conversations:[...conversations.values()],max_message_bytes:140,server_time:now()};
+    return {clock_check:true,connection:{portable:true,phase:this.phase,desired:this.phase==='connected',error:this.error||'',transport:this.mode==='bluetooth'?'Bluetooth':'USB'},radio:this.info,stats:this.stats,updated_at:this.updated,channels:this.channels,contacts:this.contacts,nodes:this.nodes(),conversations:[...conversations.values()],max_message_bytes:140,server_time:now()};
   }
   async send(body){
     if(!body||typeof body.text!=='string'||!body.text.trim()||new TextEncoder().encode(body.text).length>140||body.text.includes('\0')||typeof body.request_id!=='string'||body.request_id.length<8)throw new Error('Enter a message of 1–140 bytes.');
@@ -159,6 +164,10 @@ export class BrowserRadio {
       return {messages:this.rows.filter(r=>(!conversation||r.conversation===conversation)&&r.id<before&&r.text.toLowerCase().includes(query)).slice(-limit)};
     }
     if(url.pathname==='/api/radio'){
+      if(body?.action==='clock'){
+        const reading=await this.command(()=>this.link.sendCommandGetDeviceTime(),[C.ResponseCodes.CurrTime]);
+        return {radio_time:reading.epochSecs,reference_time:now()};
+      }
       if(body?.action==='disconnect'){await this.close();return {accepted:true};}
       if(body?.action==='refresh'){await this.refresh();await this.drain();return {accepted:true};}
       throw new Error('Use Change connection to select your radio again.');

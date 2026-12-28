@@ -1,7 +1,7 @@
 
   :root {
-    --paper: #171d1b; --white: #202925; --ink: #e4eee8; --muted: #bbcbbf;
-    --green: #86d6b3; --soft: #293a31; --line: #45574c; --accent: #405e47; --warn: #f0c480;
+    --paper: #11181d; --white: #192329; --ink: #f1f7f6; --muted: #becfce;
+    --green: #7ce1c3; --soft: #25363c; --line: #35474f; --edge:#607882; --on-green:#092d24; --accent: #1e4844; --warn: #ffd097;
   }
   .topbar, .chat, .composer { background: #1b2320; }
   .radio-panel { background: #171f1b; }
@@ -25,10 +25,8 @@
 
   .context-deck { --card-paper:#35483e; --card-edge:#8eaa99; }
   .age-cue.age-read { color:#bac1bd; }
-  .sidebar .section-label, .node-details { background: #303c39; border-color: #657970; }
-  .sidebar .node-item { background: #202925; border-bottom-color: #45574c; }
+  .node-details { background: #303c39; border-color: #657970; }
   .sidebar .nav-item:hover:not(:disabled), .sidebar .nav-item:focus-visible { background: #344a3e; }
-  .sidebar .nav-item.selected { background: #355641; }
   .sidebar .nav-item.selected:hover:not(:disabled), .sidebar .nav-item.selected:focus-visible { background: #41664f; }
   .sidebar .nav-item:active:not(:disabled) { background: #496c55; }
   .node-badge { background: #303d32; border-color: #6c806c; }
@@ -44,7 +42,7 @@
   .roof-status.recent { background: #263b30; color: var(--ink); border-bottom-color: #65866e; }
   input::placeholder, textarea::placeholder { color: #bbcbbf; }
   button:disabled { color: #bbcbbf; }
-  .primary:disabled { background: #303d35; border-color: #60776a; }
+  .primary:disabled { background: var(--soft); border-color: var(--edge); }
   .primary:not(:disabled) { color: #10251b; }
   .add-channel { color: var(--ink); }
   .add-channel input { color: var(--ink); background: #141c18; border-color: #65866e; }

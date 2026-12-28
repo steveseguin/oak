@@ -14,10 +14,12 @@ hosted API, database, login service, cloud worker or radio gateway.
   byte-bounded MC1 messages. Runs locally, does not send to radios or servers.
 - `call/`: embeds the upstream VDO.Ninja QR tool on its original origin so its
   iframe and STUN/TURN handling remain intact. Includes a direct-open fallback.
-- `radio.html`: links to the MeshCore browser client and an existing local
-  Oak Mesh installation. There is no public copy of Steve's private collector.
+- `app/` opens Oak Mesh with a Bluetooth or USB companion radio or your own
+  server. The site does not host a shared collector.
+- `radio.html` checks browser support and measures how many bytes a message
+  uses before you copy it to a radio client.
 - `heard.html`: read-only map and Public-channel messages from a filtered static
-  snapshot. Defaults to the GTA, with node search and a separate chat tab.
+  snapshot. Search the GTA map by radio name or filter chat by sender and text.
   See [public feed](docs/public-feed.md).
 
 ## Data and privacy
@@ -55,15 +57,13 @@ node --check assets/profile-core.js
 node --check assets/profiles.js
 node --check assets/mesh-packets.js
 node --check assets/connect.js
+node --check assets/radio.js
 ```
 
 The tests cover exact synthetic offer/answer round trips, preservation of ten
 IPv4/IPv6 UDP/TCP routes, all three text budgets, malformed/corrupt/mixed/expired
 sets, order/duplicates/missing parts, profile validation, directory consistency,
 and local page links. No test uses Bluetooth or transmits RF messages.
-
-Visual browser verification, embedded-camera behavior and end-to-end LoRa/WebRTC
-delivery remain unverified. The codec tests alone do not prove those paths.
 
 Push reviewed files to `main` to use the existing GitHub Pages deployment.
 `.nojekyll` keeps these plain static assets intact. No hosting or DNS changes are

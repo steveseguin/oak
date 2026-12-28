@@ -96,8 +96,8 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f4f5f7; paddi
 .stack { display: grid; gap: 1rem; }
 .part { background: #f4f5f7; padding: 1rem; border-radius: 6px; border: 1px solid var(--border); }
 .part textarea { min-height: 85px; }
-.part-head { display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
-.part-head button { font-size: 16px; padding: .3rem .7rem; }
+.part-head { display: flex; flex-wrap:wrap; justify-content: space-between; gap: .5rem; align-items: center; }
+.part-head button { min-height:44px; font-size: 16px; padding: .3rem .7rem; }
 .inline-check { display: flex; align-items: flex-start; gap: .5rem; font-size: 16px; font-weight: 400; }
 .inline-check input { margin-top: .4rem; }
 .flow { padding-left: 1.4rem; }
@@ -128,4 +128,36 @@ details code { word-break: break-word; }
   dl > div { flex-direction: column; gap: 0; }
   dd { text-align: left; max-width: 100%; }
   .tool-frame { height: 850px; }
+}
+
+/* Radio and profile tools */
+.tool-options { display:grid; grid-template-columns:1fr 1fr; border-block:1px solid var(--border); }
+.tool-options article { padding:1.2rem 1.6rem 1.2rem 0; display:flex; flex-direction:column; align-items:flex-start; }
+.tool-options article + article { border-left:1px solid var(--border); padding:1.2rem 0 1.2rem 1.6rem; }
+.tool-options h2, .byte-tool h2, .lookup h2 { font-size:1.35rem; margin:0; }
+.tool-options p { color:var(--muted); }
+.tool-options a { margin-top:auto; }
+.byte-tool { margin-top:1.3rem; padding-top:1.3rem; }
+
+.byte-tool h2 label { margin:0; }
+.byte-tool textarea { display:block; margin-top:.8rem; }
+.byte-tool select { width:auto; padding:.45rem; font-size:16px; }
+.byte-tool progress { width:100%; height:12px; accent-color:var(--text); }
+.byte-tool progress.over { accent-color:var(--red); }
+
+.status:empty { display:none; }
+.lookup { margin-bottom:1.3rem; }
+.lookup .actions button { font-size:16px; }
+.profile-links a, .profile h3 { overflow-wrap:anywhere; }
+@media(min-width:700px) {
+  #lookup-form { display:grid; grid-template-columns:1fr auto; gap:8px 14px; }
+  #lookup-form label, #lookup-form .field-note { grid-column:1 / -1; margin-bottom:0; }
+  #lookup-form button { grid-column:2; grid-row:2; }
+}
+@media(max-width:699px) {
+  .tool-options { grid-template-columns:1fr; }
+  .tool-options article, .tool-options article + article { padding:1.1rem 0; border-left:none; }
+  .tool-options article + article { border-top:1px solid var(--border); }
+  .page-title { padding:1.25rem 0 .8rem; }
+  .part { padding:.65rem; }
 }
